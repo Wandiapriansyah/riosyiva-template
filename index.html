@@ -720,10 +720,10 @@
         line-height: 0.99em;
         text-align: right;
       }
-      /* contoh teks: "@syivaisfi" */
+      /* contoh teks nama Instagram pada posisi kanan */
       .t-petrona-30-2 {
         font-family: var(--font-petrona);
-        font-size: 27px;
+        font-size: 22px;
         font-weight: 400;
         color: #ffffff;
         line-height: 0.99em;
@@ -1207,7 +1207,8 @@
             </button>
           </div>
         </div>
-        <iframe id="music-youtube" src="https://youtube.com/embed/NVY60XJuGKs?enablejsapi=1&amp;start=24&amp;rel=0&amp;playsinline=1" title="Pemutar lagu" allow="autoplay; encrypted-media"></iframe>
+        <audio id="music-audio" src="assets/audio/music.mp3" preload="metadata"></audio>
+        <iframe id="music-youtube" src="https://youtube-nocookie.com/embed/GLaQ12Ppqts?enablejsapi=1&amp;start=24&amp;rel=0&amp;playsinline=1&amp;origin=http://localhost" title="Pemutar lagu" allow="autoplay; encrypted-media" allowfullscreen></iframe>
       </section>
 
       <!-- ================= BAGIAN 3: UNDANGAN: kalimat pengundang + tanggal & lokasi singkat ================= -->
@@ -1411,7 +1412,7 @@
         </div>
         <div class="el tx rv" style="left:138.7px;top:2862.28px;width:1090.7px;height:139.53px;--d:550ms">
           <div class="tx-in">
-            <p class="t-edwardian-117-2">Syiva Isfihanni Mulyana, S.M.</p>
+            <p class="t-edwardian-117-2">dr. Sandy Caesario Widyatama</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
@@ -1428,17 +1429,17 @@
             <div class="el im" style="left:33.71px;top:19.02px;width:30.55px;height:30.55px">
               <img src="assets/images/d148b587b59be573fe373242aa611b79.svg" alt="" draggable="false" style="top:0px;left:0px;width:30.55px;height:30.55px">
             </div>
-            <div class="el tx" style="left:48.7px;top:16.45px;width:181.28px;height:36.69px">
+            <div class="el tx" style="left:72.7px;top:16.45px;width:181.28px;height:36.69px">
               <div class="tx-in">
-                <p class="t-petrona-30-2"><a href="https://instagram.com/syivaisfi" target="_blank" rel="noreferrer noopener">@syivaisfi</a></p>
+                <p class="t-petrona-30-2"><a href="https://instagram.com/sandycaesariow" target="_blank" rel="noreferrer noopener">@sandycaesariow</a></p>
               </div>
             </div>
           </div>
         </div>
         <div class="el tx rv" style="left:239.89px;top:3019.36px;width:991.61px;height:88.68px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-37-1">Putri dari Bapak Drs. Mochamad Ganjar Mulyana</p>
-            <p class="t-petrona-37-1">dan Ibu Solihat Ambarwati</p>
+            <p class="t-petrona-37-1">Putri dari Bapak Parlan, S.Pd., S.H., M.H</p>
+            <p class="t-petrona-37-1">dan Ibu Tri Mulyati, Bdn., S.ST., SKM., M.Kes</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
@@ -1487,13 +1488,13 @@
         </div>
         <div class="el tx rv" style="left:138.7px;top:1515.37px;width:917.82px;height:90.95px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-38-2">Putra dari Bapak Parlan, S.Pd., S.H., M.H.</p>
-            <p class="t-petrona-38-2">dan Ibu Tri Mulyati, Bdn., S.ST., SKM., M.Kes.</p>
+            <p class="t-petrona-38-2">Putri dari Bapak Drs. Mochamad Ganjar Mulyana</p>
+            <p class="t-petrona-38-2">dan Ibu Solihat Ambarwati</p>
           </div>
         </div>
         <div class="el tx rv" style="left:138.7px;top:1357.15px;width:1090.7px;height:139.29px;--d:550ms">
           <div class="tx-in">
-            <p class="t-edwardian-115-1">dr. Sandy Caesario Widyatama</p>
+            <p class="t-edwardian-115-1">Syiva Isfihanni Mulyana, S.M.</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
@@ -1512,7 +1513,7 @@
             </div>
             <div class="el tx" style="left:81.57px;top:16.22px;width:178.11px;height:37.33px;">
               <div class="tx-in">
-                <p class="t-petrona-31-1"><a href="https://instagram.com/sandycaesariow" target="_blank" rel="noreferrer noopener">@sandycaesariow</a></p>
+                <p class="t-petrona-31-1"><a href="https://instagram.com/syivaisfihanni" target="_blank" rel="noreferrer noopener">@syivaisfihanni</a></p>
               </div>
             </div>
           </div>
@@ -2379,20 +2380,17 @@
     });
   }
 
-  // Pemutar lagu kustom: iframe YouTube disembunyikan agar tidak menampilkan player bawaan.
+  // Pemutar lagu: MP3 lokal diprioritaskan, YouTube dipakai jika MP3 belum tersedia.
   var musicFrame = document.getElementById("music-youtube");
+  var musicAudio = document.getElementById("music-audio");
   var musicProgress = document.querySelector(".music-progress");
   var musicPlay = document.querySelector('[data-music-action="play"]');
   var musicPlaying = false;
   var musicTime = 24;
   var musicDuration = 180;
   var repeatEnabled = false;
-
-  function musicCommand(command, args) {
-    if (!musicFrame || !musicFrame.contentWindow) return;
-    var message = { event: "command", func: command, args: args || [] };
-    musicFrame.contentWindow.postMessage(JSON.stringify(message), "*");
-  }
+  var useLocalAudio = true;
+  var youtubePlayer = null;
 
   function updateMusicIcon() {
     if (!musicPlay) return;
@@ -2402,31 +2400,100 @@
       : '<path d="M8 5v14l11-7z"/>';
   }
 
-  if (musicFrame) {
-    musicFrame.addEventListener("load", function () {
-      musicCommand("addEventListener", ["onStateChange"]);
+  function initYouTubePlayer() {
+    if (!window.YT || !window.YT.Player || !musicFrame || youtubePlayer) return;
+    youtubePlayer = new window.YT.Player("music-youtube", {
+      events: {
+        onReady: function () {
+          var duration = youtubePlayer.getDuration();
+          if (duration > 0) musicDuration = duration;
+          if (musicPlaying) youtubePlayer.playVideo();
+        },
+        onStateChange: function (event) {
+          if (event.data === window.YT.PlayerState.PLAYING) {
+            musicPlaying = true;
+            updateMusicIcon();
+          } else if (event.data === window.YT.PlayerState.PAUSED) {
+            musicPlaying = false;
+            updateMusicIcon();
+          } else if (event.data === window.YT.PlayerState.ENDED) {
+            if (repeatEnabled) youtubePlayer.seekTo(24, true);
+            else {
+              musicPlaying = false;
+              updateMusicIcon();
+            }
+          }
+        }
+      }
     });
   }
+
+  function fallbackToYouTube() {
+    useLocalAudio = false;
+    if (musicAudio) musicAudio.pause();
+    musicPlaying = true;
+    if (youtubePlayer) {
+      youtubePlayer.seekTo(musicTime, true);
+      youtubePlayer.playVideo();
+    }
+    updateMusicIcon();
+  }
+
+  if (musicAudio) {
+    musicAudio.addEventListener("error", fallbackToYouTube);
+    musicAudio.addEventListener("loadedmetadata", function () {
+      if (Number.isFinite(musicAudio.duration)) musicDuration = musicAudio.duration;
+    });
+    musicAudio.addEventListener("play", function () {
+      useLocalAudio = true;
+      musicPlaying = true;
+      updateMusicIcon();
+    });
+    musicAudio.addEventListener("pause", function () {
+      if (useLocalAudio) {
+        musicPlaying = false;
+        updateMusicIcon();
+      }
+    });
+    musicAudio.addEventListener("ended", function () {
+      musicPlaying = false;
+      updateMusicIcon();
+    });
+  }
+
+  var youtubeApi = document.createElement("script");
+  youtubeApi.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(youtubeApi);
+  window.onYouTubeIframeAPIReady = initYouTubePlayer;
 
   document.querySelectorAll("[data-music-action]").forEach(function (button) {
     button.addEventListener("click", function () {
       var action = button.getAttribute("data-music-action");
       if (action === "play") {
-        musicPlaying = !musicPlaying;
-        musicCommand(musicPlaying ? "playVideo" : "pauseVideo", []);
-        updateMusicIcon();
+        if (useLocalAudio && musicAudio) {
+          if (musicPlaying) musicAudio.pause();
+          else musicAudio.play().catch(fallbackToYouTube);
+        } else if (youtubePlayer) {
+          musicPlaying ? youtubePlayer.pauseVideo() : youtubePlayer.playVideo();
+          musicPlaying = !musicPlaying;
+          updateMusicIcon();
+        }
       } else if (action === "prev") {
-        musicTime = Math.max(24, musicTime - 10);
-        musicCommand("seekTo", [musicTime, true]);
+        musicTime = Math.max(0, musicTime - 10);
+        if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+        else if (youtubePlayer) youtubePlayer.seekTo(musicTime, true);
       } else if (action === "next") {
         musicTime = Math.min(musicDuration, musicTime + 10);
-        musicCommand("seekTo", [musicTime, true]);
+        if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+        else if (youtubePlayer) youtubePlayer.seekTo(musicTime, true);
       } else if (action === "shuffle") {
-        musicTime = 24 + Math.floor(Math.random() * Math.max(1, musicDuration - 24));
-        musicCommand("seekTo", [musicTime, true]);
+        musicTime = Math.floor(Math.random() * Math.max(1, musicDuration));
+        if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+        else if (youtubePlayer) youtubePlayer.seekTo(musicTime, true);
       } else if (action === "repeat") {
         repeatEnabled = !repeatEnabled;
-        musicCommand("setLoop", [repeatEnabled]);
+        if (useLocalAudio && musicAudio) musicAudio.loop = repeatEnabled;
+        else if (youtubePlayer) youtubePlayer.setLoop(repeatEnabled);
         button.style.opacity = repeatEnabled ? "1" : ".58";
       }
     });
@@ -2434,19 +2501,21 @@
 
   if (musicProgress) {
     musicProgress.addEventListener("input", function () {
-      musicTime = 24 + Math.round((Number(musicProgress.value) / 100) * (musicDuration - 24));
+      musicTime = Math.round((Number(musicProgress.value) / 100) * musicDuration);
       musicProgress.style.setProperty("--progress", musicProgress.value + "%");
-      musicCommand("seekTo", [musicTime, true]);
+      if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+      else if (youtubePlayer) youtubePlayer.seekTo(musicTime, true);
     });
   }
 
   window.setInterval(function () {
     if (!musicPlaying || !musicProgress) return;
-    musicTime = Math.min(musicDuration, musicTime + 1);
-    var progress = Math.max(0, Math.round(((musicTime - 24) / (musicDuration - 24)) * 100));
-    musicProgress.value = String(progress);
+    if (useLocalAudio && musicAudio) musicTime = musicAudio.currentTime;
+    else if (youtubePlayer) musicTime = youtubePlayer.getCurrentTime();
+    var progress = musicDuration > 0 ? Math.round((musicTime / musicDuration) * 100) : 0;
+    musicProgress.value = String(Math.min(100, progress));
     musicProgress.style.setProperty("--progress", progress + "%");
-  }, 1000);
+  }, 500);
 
   window.addEventListener("resize", fitAll);
   window.addEventListener("orientationchange", function () { setTimeout(fitAll, 250); });

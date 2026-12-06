@@ -1,0 +1,772 @@
+/* =====================================================================
+   STYLE UNDANGAN  —  Pahargyan Pernikahan Rama & Shinta
+   ---------------------------------------------------------------------
+   Daftar isi:
+   1. Font (file di folder /fonts)
+   2. Variabel (nama font & warna dasar)  <-- ganti font di sini
+   3. Dasar halaman & kanvas
+   4. Tipe elemen (teks, gambar, grup, bentuk, video, tombol salin)
+   5. Animasi muncul & transisi halaman
+   6. Gaya teks (t-xxx): ukuran, warna, jarak huruf, dll
+   ===================================================================== */
+
+/* ---------- 1. FONT ---------- */
+@font-face {
+  font-family: "rs-Arimo";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/0803f40e19a074a5520c2746a6ba3c95.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Arimo";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/711f50b3a8c00bb7e2e05ef85f982cb6.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Arimo";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/b07201e0e9fc452103c1c0345b0e7c1d.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Arimo";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/834f64ff415fb8f4f5d92d8fd40507e9.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Petrona";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/2e2336c07907f27dd4c8ce2f630c41e3.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Petrona";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/2a6b744a7b361bddbd76cfe39eda6b7e.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-ITC Edwardian Script";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/48a0676bed2f5a177d945acccabfdd32.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-CoalhandLuke";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/331177c8752e9ed6f4976ff599ac9c36.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-The Seasons";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/f9026ee74bca9e958959f14f08c41f48.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-The Seasons";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/cfcbcaabc41291782c1541b9c6e97ce8.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-The Seasons";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/c2db0b6c0c129d362eb609bedbaa8f64.woff") format("woff");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-The Seasons";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/8dcc63e6bd4f6d41561f68dbc75529a1.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-The Seasons";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/238919b47920553d7b287ec007d67e76.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-The Seasons";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/694ad324e926bca090d158ea2c4730c6.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Singel";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/a3a49d4e1ad15612561f484e0bf12841.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Alice";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/599c9cf17ada6ba873d2ff117c981ab5.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Alice";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/cb418b14cf36dccc387947cc2d2fc854.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Alice";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/bee585a46dcd6cc5ea4338de5c6856cc.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-Alice";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/ce3ae1f6cd5d51946b11f308b35c2a61.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-DM Sans";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/fe4bbf2ac0e07574f48d1302ae4f9e1e.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-DM Sans";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/ce227117a9a4f3b60ded95174d6ebb58.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-DM Sans";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/1790941deb4a34dfa67f9a638c7f316b.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "rs-DM Sans";
+  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/f5c120bc797b86e04c09c4bdc7aa4ac3.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 2. VARIABEL ---------- */
+:root {
+  --bg: #3b1205;                       /* warna latar dasar halaman */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --font-arimo: "rs-Arimo", "Arimo", Arial, sans-serif;
+  --font-petrona: "rs-Petrona", "Petrona", Georgia, serif;
+  --font-edwardian: "rs-ITC Edwardian Script", "Pinyon Script", "Edwardian Script ITC", cursive;
+  --font-coalhand: "rs-CoalhandLuke", "Caveat", cursive;
+  --font-seasons: "rs-The Seasons", "Cormorant Garamond", Georgia, serif;
+  --font-singel: "rs-Singel", "Cormorant Garamond", Georgia, serif;
+  --font-alice: "rs-Alice", "Alice", Georgia, serif;
+  --font-dmsans: "rs-DM Sans", "DM Sans", Arial, sans-serif;
+}
+
+/* ---------- 3. DASAR ---------- */
+html, body { background: var(--bg); margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Desain dibuat pada lebar 1366px lalu otomatis diskalakan sesuai lebar layar (lihat assets/js/main.js). */
+.stage { margin: 0 auto; overflow: hidden; }
+.canvas { width: 1366px; transform-origin: top left; }
+.sec { position: relative; width: 1366px; overflow: hidden; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+
+/* ---------- 4. TIPE ELEMEN ---------- */
+.el { position: absolute; }
+.layer img, .im img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+.im, .vid { overflow: hidden; }
+.tx { display: flex; align-items: center; justify-content: center; overflow: visible; }
+.tx-in { width: 100%; flex: 0 0 auto; }
+.tx p { margin: 0; white-space: pre-wrap; }
+.tx a { color: inherit; text-decoration: inherit; }
+.grp-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.shape { overflow: visible; }
+.vid iframe { width: 100%; height: 100%; border: 0; }
+.copy-btn {
+  width: 100%; height: 100%; border: 0; border-radius: 14px; cursor: pointer;
+  font-family: var(--font-alice); letter-spacing: .02em; transition: opacity .2s ease;
+}
+
+/* ---------- 5. ANIMASI ---------- */
+.rv {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 1s var(--ease) var(--d, 0ms), transform 1.15s var(--ease) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.sec.is-active .rv { opacity: 1; transform: translate3d(0, 0, 0); }
+
+.view { background: var(--bg); position: relative; }
+.view[hidden] { display: none; }
+.page-cover { min-height: 100vh; }
+.overlay { position: fixed; inset: 0; background: var(--bg); pointer-events: none; }
+
+/* halaman sampul: memudar & membesar saat "Buka Surat" ditekan */
+.page-cover .page-fade { opacity: 1; transform: scale(1); transform-origin: 50% 42%; transition: opacity .75s ease, transform 1.05s cubic-bezier(.4, 0, .2, 1); }
+.page-cover .overlay { opacity: 0; transition: opacity .8s ease; }
+.page-cover.is-leaving .page-fade { opacity: 0; transform: scale(1.07); }
+.page-cover.is-leaving .overlay { opacity: 1; }
+
+/* halaman undangan: memudar masuk */
+.page-invite .page-fade { opacity: 0; transition: opacity .9s ease; }
+.page-invite .overlay { opacity: 1; transition: opacity .9s ease; }
+.page-invite.is-ready .page-fade { opacity: 1; }
+.page-invite.is-ready .overlay { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { transition: none; }
+}
+
+/* ---------- 6. GAYA TEKS ---------- */
+/* contoh teks: "katampi serat saking" */
+.t-petrona-43-1 {
+  font-family: var(--font-petrona);
+  font-size: 42.67px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.035em;
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "Rama & Shinta" */
+.t-edwardian-176-1 {
+  font-family: var(--font-edwardian);
+  font-size: 175.74px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "( buka surat )" */
+.t-petrona-38-1 {
+  font-family: var(--font-petrona);
+  font-size: 38.08px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+/* contoh teks: "17.07.2027" */
+.t-petrona-47-1 {
+  font-family: var(--font-petrona);
+  font-size: 47.2px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.189em;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "Pahargyan Pernikahan" */
+.t-petrona-48-1 {
+  font-family: var(--font-petrona);
+  font-size: 47.99px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "Rama" */
+.t-edwardian-184-1 {
+  font-family: var(--font-edwardian);
+  font-size: 184px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.009em;
+  line-height: 0.73em;
+  text-align: center;
+}
+/* contoh teks: "“Dan di antara tanda-tanda (kebesaran)-N" */
+.t-petrona-36-1 {
+  font-family: var(--font-petrona);
+  font-size: 36.27px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.28em;
+  text-align: center;
+}
+/* contoh teks: "Dia menjadikan di antaramu rasa cinta da" */
+.t-petrona-36-2 {
+  font-family: var(--font-petrona);
+  font-size: 36.27px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.28em;
+  text-align: center;
+}
+/* contoh teks: "Sungguh, pada yang demikian itu benar-be" */
+.t-petrona-36-3 {
+  font-family: var(--font-petrona);
+  font-size: 36.27px;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.28em;
+  text-align: center;
+}
+/* contoh teks: "Ketuk untuk putar lagu" */
+.t-petrona-39-1 {
+  font-family: var(--font-petrona);
+  font-size: 38.67px;
+  font-weight: 700;
+  color: #fef3cd;
+  letter-spacing: 0.261em;
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "Dengan memohon rahmat" */
+.t-petrona-20-1 {
+  font-family: var(--font-petrona);
+  font-size: 19.92px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 1.05em;
+  text-align: center;
+}
+/* contoh teks: "dan ridho Allah SWT," */
+.t-petrona-20-2 {
+  font-family: var(--font-petrona);
+  font-size: 19.92px;
+  font-weight: 400;
+  color: #000000;
+  letter-spacing: 0em;
+  line-height: 1.05em;
+  text-align: center;
+}
+/* contoh teks: "Pahargyan Pernikahan" */
+.t-petrona-30-1 {
+  font-family: var(--font-petrona);
+  font-size: 29.62px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "Rama" */
+.t-edwardian-117-1 {
+  font-family: var(--font-edwardian);
+  font-size: 117.46px;
+  font-weight: 400;
+  color: #3a4028;
+  letter-spacing: -0.009em;
+  line-height: 0.73em;
+  text-align: center;
+}
+/* contoh teks: "#KisahRamaShinta" */
+.t-coalhand-19-1 {
+  font-family: var(--font-coalhand);
+  font-size: 19.45px;
+  font-weight: 400;
+  color: #3a4028;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "GEDUNG RAMA SHINTA," */
+.t-petrona-26-1 {
+  font-family: var(--font-petrona);
+  font-size: 25.99px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "CONVENTION" */
+.t-petrona-26-2 {
+  font-family: var(--font-petrona);
+  font-size: 25.99px;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "SABTU," */
+.t-petrona-25-1 {
+  font-family: var(--font-petrona);
+  font-size: 25.41px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "17" */
+.t-seasons-57-1 {
+  font-family: var(--font-seasons);
+  font-size: 56.97px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "Juli" */
+.t-edwardian-105-1 {
+  font-family: var(--font-edwardian);
+  font-size: 105.32px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "Dewi Shinta, S.I.Kom" */
+.t-edwardian-117-2 {
+  font-family: var(--font-edwardian);
+  font-size: 116.8px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: right;
+}
+/* contoh teks: "@dewishinta" */
+.t-petrona-30-2 {
+  font-family: var(--font-petrona);
+  font-size: 30.4px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: right;
+  text-decoration: underline;
+}
+/* contoh teks: "Putra tunggal dari Bapak Prabu Janaka" */
+.t-petrona-37-1 {
+  font-family: var(--font-petrona);
+  font-size: 37.2px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: right;
+}
+/* contoh teks: "Putri tunggal dari Bapak Jayamus Dasarat" */
+.t-petrona-38-2 {
+  font-family: var(--font-petrona);
+  font-size: 38.03px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: left;
+}
+/* contoh teks: "Raden Ramawijaya, S.M" */
+.t-edwardian-115-1 {
+  font-family: var(--font-edwardian);
+  font-size: 115.31px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: left;
+}
+/* contoh teks: "@radenrama" */
+.t-petrona-31-1 {
+  font-family: var(--font-petrona);
+  font-size: 31.16px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: left;
+  text-decoration: underline;
+}
+/* contoh teks: "&" */
+.t-edwardian-133-1 {
+  font-family: var(--font-edwardian);
+  font-size: 133.33px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Hari yang Ditunggu" */
+.t-edwardian-133-2 {
+  font-family: var(--font-edwardian);
+  font-size: 133.33px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "SABTU," */
+.t-petrona-33-1 {
+  font-family: var(--font-petrona);
+  font-size: 33.33px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "17" */
+.t-seasons-64-1 {
+  font-family: var(--font-seasons);
+  font-size: 63.6px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "Juli" */
+.t-edwardian-117-3 {
+  font-family: var(--font-edwardian);
+  font-size: 117.33px;
+  font-weight: 400;
+  color: #000000;
+  line-height: normal;
+  text-align: center;
+}
+/* contoh teks: "GEDUNG RAMA SHINTA," */
+.t-petrona-45-1 {
+  font-family: var(--font-petrona);
+  font-size: 44.64px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "HOTEL PATRA &" */
+.t-petrona-45-2 {
+  font-family: var(--font-petrona);
+  font-size: 44.64px;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "08.00 wib - 09.00 wib" */
+.t-petrona-44-1 {
+  font-family: var(--font-petrona);
+  font-size: 43.68px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "Akad" */
+.t-edwardian-170-1 {
+  font-family: var(--font-edwardian);
+  font-size: 170.09px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.75em;
+  text-align: center;
+}
+/* contoh teks: "Wonotingal, Kec. Candisari, Kota Semaran" */
+.t-petrona-36-4 {
+  font-family: var(--font-petrona);
+  font-size: 36.07px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "LIHAT PETA" */
+.t-petrona-44-2 {
+  font-family: var(--font-petrona);
+  font-size: 44.48px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: left;
+  text-decoration: underline;
+}
+/* contoh teks: "Kami dengan senang hati mengharapkan keh" */
+.t-petrona-42-1 {
+  font-family: var(--font-petrona);
+  font-size: 42px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: normal;
+  text-align: center;
+}
+/* contoh teks: "Dresscode" */
+.t-edwardian-155-1 {
+  font-family: var(--font-edwardian);
+  font-size: 154.67px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Rsvp" */
+.t-edwardian-173-1 {
+  font-family: var(--font-edwardian);
+  font-size: 173.33px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Harap konfirmasi kehadiran Bapak/Ibu/Sau" */
+.t-petrona-37-2 {
+  font-family: var(--font-petrona);
+  font-size: 37.2px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Konfirmasi Di Sini" */
+.t-petrona-41-1 {
+  font-family: var(--font-petrona);
+  font-size: 41.11px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Tanda Tresna" */
+.t-edwardian-155-2 {
+  font-family: var(--font-edwardian);
+  font-size: 154.67px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Tanpa mengurangi rasa hormat, keberadaan" */
+.t-petrona-41-2 {
+  font-family: var(--font-petrona);
+  font-size: 41.33px;
+  font-weight: 400;
+  color: #000000;
+  line-height: normal;
+  text-align: center;
+}
+/* contoh teks: "Ucapan & Doa" */
+.t-edwardian-160-1 {
+  font-family: var(--font-edwardian);
+  font-size: 160px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Kami akan sangat berbahagia apabila Bapa" */
+.t-petrona-41-3 {
+  font-family: var(--font-petrona);
+  font-size: 41.33px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Bank BCA" */
+.t-petrona-35-1 {
+  font-family: var(--font-petrona);
+  font-size: 34.99px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "a.n. Raden Ramawijaya" */
+.t-petrona-35-2 {
+  font-family: var(--font-petrona);
+  font-size: 34.99px;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Rama &" */
+.t-edwardian-153-1 {
+  font-family: var(--font-edwardian);
+  font-size: 153.33px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 0.76em;
+  text-align: center;
+}
+/* contoh teks: "Berawal dari tatapan yang tak sengaja be" */
+.t-petrona-40-1 {
+  font-family: var(--font-petrona);
+  font-size: 40px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 1.25em;
+  text-align: center;
+}
+/* contoh teks: "#KisahRamaShinta" */
+.t-coalhand-44-1 {
+  font-family: var(--font-coalhand);
+  font-size: 43.91px;
+  font-weight: 400;
+  color: #3a4028;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Potret Kami" */
+.t-edwardian-160-2 {
+  font-family: var(--font-edwardian);
+  font-size: 160px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "KAMI YANG BERBAHAGIA" */
+.t-petrona-40-2 {
+  font-family: var(--font-petrona);
+  font-size: 40px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.21em;
+  line-height: 1.17em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* contoh teks: "R" */
+.t-edwardian-200-1 {
+  font-family: var(--font-edwardian);
+  font-size: 200px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.14em;
+  line-height: 0.99em;
+  text-align: center;
+}
+/* contoh teks: "Kehadiran dan doa restu Anda adalah peny" */
+.t-petrona-40-3 {
+  font-family: var(--font-petrona);
+  font-size: 40px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.99em;
+  text-align: center;
+}

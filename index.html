@@ -235,6 +235,52 @@
       .grp-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
       .shape { overflow: visible; }
       .vid iframe { width: 100%; height: 100%; border: 0; }
+      .video-center-toggle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 24%;
+        z-index: 3;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .video-center-icon {
+        position: absolute;
+        left: 50%;
+        top: 65.79%;
+        transform: translate(-50%, -50%);
+        width: 148px;
+        height: 148px;
+        border-radius: 50%;
+        background: rgba(59, 18, 5, 0.72);
+        border: 4px solid rgba(255, 255, 255, 0.9);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        transition: opacity 0.25s ease, transform 0.2s ease;
+        pointer-events: none;
+      }
+      .video-center-icon svg {
+        width: 72px;
+        height: 72px;
+        fill: currentColor;
+        margin-left: 6px;
+      }
+      .video-center-toggle:hover .video-center-icon {
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+      .video-center-toggle.is-playing .video-center-icon {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.92);
+      }
       .copy-btn {
         width: 100%; height: 100%; border: 0; border-radius: 14px; cursor: pointer;
         font-family: var(--font-alice); letter-spacing: .02em; transition: opacity .2s ease;
@@ -2300,7 +2346,7 @@
         <!-- Video Player Container -->
         <div class="el rv" style="left:163px;top:1450px;width:1040px;height:585px;--d:400ms">
           <div style="position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;border:6px solid #ffffff;box-shadow:0 18px 42px rgba(59,18,5,0.22);background:#1b110d">
-            <div style="position: relative; padding-bottom: 56.25%; height: 0;"><video id="footage-video" controls playsinline webkit-playsinline preload="metadata" controlsList="nodownload" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: #1b110d; display: block;"><source src="https://raw.githubusercontent.com/wandidigiwed-lang/tes-mp3/main/Syiva-%26-Sandy-Prewedding-Video.mp4" type="video/mp4">Browser Anda tidak mendukung pemutar video HTML5.</video></div>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;"><video id="footage-video" controls playsinline webkit-playsinline preload="metadata" controlsList="nodownload" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: #1b110d; display: block;"><source src="https://raw.githubusercontent.com/wandidigiwed-lang/tes-mp3/main/Syiva-%26-Sandy-Prewedding-Video.mp4" type="video/mp4">Browser Anda tidak mendukung pemutar video HTML5.</video><button type="button" id="footage-center-toggle" class="video-center-toggle" aria-label="Putar video"><span class="video-center-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
           </div>
         </div>
         <div class="el tx rv" style="left:333px;top:2075px;width:700px;height:52px;--d:440ms">
@@ -3107,6 +3153,31 @@
         resumeMusicAfterVideo();
       });
     });
+
+    // Klik area tengah video untuk play / pause tanpa menghalangi bar kontrol bawah
+    var footageVideo = document.getElementById("footage-video");
+    var footageCenterToggle = document.getElementById("footage-center-toggle");
+    if (footageVideo && footageCenterToggle) {
+      var syncFootageToggle = function () {
+        var isPlaying = !footageVideo.paused && !footageVideo.ended;
+        footageCenterToggle.classList.toggle("is-playing", isPlaying);
+        footageCenterToggle.setAttribute("aria-label", isPlaying ? "Jeda video" : "Putar video");
+      };
+      footageCenterToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (footageVideo.paused || footageVideo.ended) {
+          var p = footageVideo.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        } else {
+          footageVideo.pause();
+        }
+      });
+      footageVideo.addEventListener("play", syncFootageToggle);
+      footageVideo.addEventListener("playing", syncFootageToggle);
+      footageVideo.addEventListener("pause", syncFootageToggle);
+      footageVideo.addEventListener("ended", syncFootageToggle);
+      syncFootageToggle();
+    }
 
     // 2) Iframe video non-YouTube (mis. Jumpshare): jeda saat iframe diklik, lanjut saat keluar dari area video.
     if (footageIframe && !isYoutubeFootage) {

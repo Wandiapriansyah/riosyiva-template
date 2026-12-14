@@ -13,161 +13,161 @@
 /* ---------- 1. FONT ---------- */
 @font-face {
   font-family: "rs-Arimo";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/0803f40e19a074a5520c2746a6ba3c95.woff") format("woff");
+  src: url("../fonts/0803f40e19a074a5520c2746a6ba3c95.woff") format("woff");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Arimo";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/711f50b3a8c00bb7e2e05ef85f982cb6.woff") format("woff");
+  src: url("../fonts/711f50b3a8c00bb7e2e05ef85f982cb6.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Arimo";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/b07201e0e9fc452103c1c0345b0e7c1d.woff") format("woff");
+  src: url("../fonts/b07201e0e9fc452103c1c0345b0e7c1d.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Arimo";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/834f64ff415fb8f4f5d92d8fd40507e9.woff") format("woff");
+  src: url("../fonts/834f64ff415fb8f4f5d92d8fd40507e9.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Petrona";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/2e2336c07907f27dd4c8ce2f630c41e3.woff") format("woff");
+  src: url("../fonts/2e2336c07907f27dd4c8ce2f630c41e3.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Petrona";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/2a6b744a7b361bddbd76cfe39eda6b7e.woff") format("woff");
+  src: url("../fonts/2a6b744a7b361bddbd76cfe39eda6b7e.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-ITC Edwardian Script";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/48a0676bed2f5a177d945acccabfdd32.woff") format("woff");
+  src: url("../fonts/48a0676bed2f5a177d945acccabfdd32.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-CoalhandLuke";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/331177c8752e9ed6f4976ff599ac9c36.woff") format("woff");
+  src: url("../fonts/331177c8752e9ed6f4976ff599ac9c36.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-The Seasons";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/f9026ee74bca9e958959f14f08c41f48.woff") format("woff");
+  src: url("../fonts/f9026ee74bca9e958959f14f08c41f48.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-The Seasons";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/cfcbcaabc41291782c1541b9c6e97ce8.woff") format("woff");
+  src: url("../fonts/cfcbcaabc41291782c1541b9c6e97ce8.woff") format("woff");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-The Seasons";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/c2db0b6c0c129d362eb609bedbaa8f64.woff") format("woff");
+  src: url("../fonts/c2db0b6c0c129d362eb609bedbaa8f64.woff") format("woff");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-The Seasons";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/8dcc63e6bd4f6d41561f68dbc75529a1.woff") format("woff");
+  src: url("../fonts/8dcc63e6bd4f6d41561f68dbc75529a1.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-The Seasons";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/238919b47920553d7b287ec007d67e76.woff") format("woff");
+  src: url("../fonts/238919b47920553d7b287ec007d67e76.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-The Seasons";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/694ad324e926bca090d158ea2c4730c6.woff") format("woff");
+  src: url("../fonts/694ad324e926bca090d158ea2c4730c6.woff") format("woff");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Singel";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/a3a49d4e1ad15612561f484e0bf12841.woff") format("woff");
+  src: url("../fonts/a3a49d4e1ad15612561f484e0bf12841.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Alice";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/599c9cf17ada6ba873d2ff117c981ab5.woff") format("woff");
+  src: url("../fonts/599c9cf17ada6ba873d2ff117c981ab5.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Alice";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/cb418b14cf36dccc387947cc2d2fc854.woff") format("woff");
+  src: url("../fonts/cb418b14cf36dccc387947cc2d2fc854.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Alice";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/bee585a46dcd6cc5ea4338de5c6856cc.woff") format("woff");
+  src: url("../fonts/bee585a46dcd6cc5ea4338de5c6856cc.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-Alice";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/ce3ae1f6cd5d51946b11f308b35c2a61.woff") format("woff");
+  src: url("../fonts/ce3ae1f6cd5d51946b11f308b35c2a61.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-DM Sans";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/fe4bbf2ac0e07574f48d1302ae4f9e1e.woff") format("woff");
+  src: url("../fonts/fe4bbf2ac0e07574f48d1302ae4f9e1e.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-DM Sans";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/ce227117a9a4f3b60ded95174d6ebb58.woff") format("woff");
+  src: url("../fonts/ce227117a9a4f3b60ded95174d6ebb58.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-DM Sans";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/1790941deb4a34dfa67f9a638c7f316b.woff") format("woff");
+  src: url("../fonts/1790941deb4a34dfa67f9a638c7f316b.woff") format("woff");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "rs-DM Sans";
-  src: url("https://digiwed-invitation.com/assets/themes/riosyiva-template/assets/fonts/f5c120bc797b86e04c09c4bdc7aa4ac3.woff") format("woff");
+  src: url("../fonts/f5c120bc797b86e04c09c4bdc7aa4ac3.woff") format("woff");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -175,6 +175,7 @@
 
 /* ---------- 2. VARIABEL ---------- */
 :root {
+  color-scheme: only light;
   --bg: #3b1205;                       /* warna latar dasar halaman */
   --ease: cubic-bezier(.22, .61, .36, 1);
   --font-arimo: "rs-Arimo", "Arimo", Arial, sans-serif;

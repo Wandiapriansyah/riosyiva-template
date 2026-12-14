@@ -3,8 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Pernikahan Rio &amp; Syiva</title>
-    <meta name="description" content="Undangan pernikahan Rio &amp; Syiva — 9 Januari 2027." />
+    <title>Pernikahan Syiva &amp; Rio</title>
+    <meta name="description" content="Undangan pernikahan Syiva &amp; Rio — 9 Januari 2027." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
+    <meta name="theme-color" content="#3b1205" />
 
     <!-- Font cadangan: dipakai kalau file font di folder /fonts gagal dimuat. Boleh dihapus kalau tidak perlu. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -189,7 +193,15 @@
 
       /* ---------- 2. VARIABEL ---------- */
       :root {
+        color-scheme: only light;
         --bg: #3b1205;                       /* warna latar dasar halaman */
+        --primary: #621c28;                  /* warna aksen marun utama */
+        --primary-dark: #3b1205;             /* warna cokelat tua / tombol */
+        --surface: rgba(248, 240, 226, .96); /* warna kartu krem */
+        --surface-light: #fffdf8;            /* warna input & kartu ucapan */
+        --surface-soft: #fffaf1;             /* warna pilihan radio */
+        --text-dark: #38120d;                /* warna teks utama pada kartu terang */
+        --text-muted: #5b453d;               /* warna teks sekunder */
         --ease: cubic-bezier(.22, .61, .36, 1);
         --font-arimo: "rs-Arimo", "Arimo", Arial, sans-serif;
         --font-petrona: "rs-Petrona", "Petrona", Georgia, serif;
@@ -385,9 +397,20 @@
         border: 2px solid rgba(98, 28, 40, .42);
         border-radius: 12px;
         padding: 13px 16px;
-        background: #fffdf8;
+        background: var(--surface-light);
         color: #26100d;
         font: 22px var(--font-petrona);
+        transition: border-color .2s ease, box-shadow .2s ease;
+      }
+      .guestbook-fields input:focus,
+      .guestbook-fields textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(98, 28, 40, .14);
+      }
+      .guestbook-fields input[readonly] {
+        background: #f3eadb;
+        color: var(--text-muted);
       }
       .guestbook-fields textarea {
         min-height: 100px;
@@ -399,25 +422,162 @@
         padding: 15px 28px;
         border: 0;
         border-radius: 14px;
-        background: #3b1205;
-        color: white;
+        background: var(--primary-dark);
+        color: #ffffff;
         cursor: pointer;
         font: 700 25px var(--font-petrona);
+        transition: background-color .2s ease, opacity .2s ease;
+      }
+      .guestbook-submit:hover:not(:disabled) {
+        background: var(--primary);
+      }
+      .guestbook-submit:disabled {
+        opacity: .6;
+        cursor: not-allowed;
       }
       .guestbook-confirmation {
-        margin: 20px 0 0;
-        color: #621c28;
-        font-size: 25px;
-        font-weight: 700;
-        line-height: 1.35;
+        margin: 18px 0 0;
+        padding: 20px 12px 8px;
+        color: var(--primary);
+        font-family: var(--font-petrona);
+        text-align: center;
         overflow-wrap: anywhere;
-        white-space: pre-wrap;
       }
       .guestbook-confirmation[hidden] { display: none; }
+      .rsvp-message-icon {
+        display: block;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 18px;
+      }
+      .rsvp-message-badge {
+        display: inline-block;
+        margin: 0 0 14px;
+        padding: 6px 24px;
+        border: 1.5px solid rgba(98, 28, 40, .38);
+        border-radius: 999px;
+        background: rgba(98, 28, 40, .09);
+        color: var(--primary);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      .rsvp-message-title {
+        margin: 0 0 10px;
+        color: var(--primary);
+        font-family: var(--font-petrona);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .rsvp-message-caption {
+        margin: 0;
+        color: var(--text-dark);
+        font-family: var(--font-petrona);
+        font-size: 23px;
+        font-weight: 400;
+        line-height: 1.45;
+      }
       .guestbook-note {
         margin: 18px 0 0;
-        color: #5b453d;
+        color: var(--text-muted);
         font-size: 19px;
+      }
+      .guestbook-error {
+        margin: 16px 0 0;
+        padding: 12px 18px;
+        border: 1.5px solid rgba(166, 28, 43, .32);
+        border-radius: 12px;
+        background: rgba(166, 28, 43, .08);
+        color: #8c1926;
+        font-size: 21px;
+        font-weight: 700;
+      }
+      .guestbook-error[hidden] { display: none; }
+      .guestbook-success-icon {
+        display: block;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 14px;
+      }
+      .guestbook-wishes {
+        position: absolute;
+        z-index: 20;
+        padding: 28px 36px;
+        border: 2px solid rgba(98, 28, 40, .32);
+        border-radius: 24px;
+        background: rgba(248, 240, 226, .96);
+        color: #38120d;
+        font-family: var(--font-petrona);
+        box-shadow: 0 12px 32px rgba(48, 20, 12, .14);
+      }
+      .guestbook-wishes-title {
+        margin: 0 0 18px;
+        color: #621c28;
+        font-size: 32px;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      .guestbook-wishes-scroll {
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+      .guestbook-wishes-scroll::-webkit-scrollbar { width: 8px; }
+      .guestbook-wishes-scroll::-webkit-scrollbar-thumb {
+        background: rgba(98, 28, 40, .35);
+        border-radius: 999px;
+      }
+      .item-komen { margin-bottom: 14px; }
+      .item-komen:last-child { margin-bottom: 0; }
+      .komen-card {
+        background: #fffdf8;
+        border-radius: 14px;
+        padding: 16px 20px;
+        border-left: 5px solid #621c28;
+        box-shadow: 0 2px 8px rgba(48, 20, 12, .08);
+        text-align: left;
+      }
+      .komen-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: #621c28;
+        margin-bottom: 6px;
+      }
+      .komen-text {
+        font-size: 21px;
+        color: #38120d;
+        line-height: 1.45;
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+      .komen-empty {
+        padding: 36px 16px;
+        text-align: center;
+        color: #7c6258;
+        font-size: 22px;
+        font-style: italic;
+      }
+      .cover-guest-label {
+        font-family: var(--font-petrona);
+        font-size: 30px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, .9);
+        letter-spacing: 0.06em;
+        line-height: 1.3;
+        text-align: center;
+      }
+      .cover-guest-name {
+        font-family: var(--font-petrona);
+        font-size: 42px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+        text-align: center;
+        margin-top: 6px;
       }
       .rsvp-scroll-link { cursor: pointer; }
       .countdown {
@@ -720,14 +880,14 @@
         line-height: 0.99em;
         text-align: right;
       }
-      /* contoh teks: "@syivaisfi" */
+      /* contoh teks nama Instagram pada posisi kanan */
       .t-petrona-30-2 {
         font-family: var(--font-petrona);
-        font-size: 27px;
+        font-size: 22px;
         font-weight: 400;
         color: #ffffff;
         line-height: 0.99em;
-        text-align: right;
+        text-align: center;
         text-decoration: underline;
       }
       /* contoh teks: "Putri dari Bapak Drs. Mochamad Ganjar Mulyana" */
@@ -757,14 +917,14 @@
         line-height: 0.99em;
         text-align: left;
       }
-      /* contoh teks: "@sandycaesariow" */
+      /* contoh teks: "@syivaisfi" */
       .t-petrona-31-1 {
         font-family: var(--font-petrona);
         font-size: 22px;
         font-weight: 400;
         color: #ffffff;
         line-height: 0.99em;
-        text-align: left;
+        text-align: center;
         text-decoration: underline;
       }
       /* contoh teks: "&" */
@@ -983,6 +1143,37 @@
         font-size: 39px;
         line-height: 1.25;
       }
+      #gallery-thumbs {
+        scroll-snap-type: x proximity;
+        cursor: grab;
+        user-select: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      #gallery-thumbs.is-dragging {
+        cursor: grabbing;
+        scroll-snap-type: none;
+        scroll-behavior: auto !important;
+      }
+      #gallery-thumbs::-webkit-scrollbar {
+        display: none;
+      }
+      .gallery-thumb {
+        scroll-snap-align: center;
+        transition: border-color .2s ease, transform .2s ease, opacity .2s ease;
+        opacity: 0.72;
+        width: 114px !important;
+        height: 156px !important;
+      }
+      .gallery-thumb img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+      }
+      .gallery-thumb.is-active {
+        opacity: 1;
+        transform: scale(1.04);
+      }
       /* contoh teks: "Rio &" */
       .t-edwardian-153-1 {
         font-family: var(--font-edwardian);
@@ -1069,17 +1260,18 @@
         </div>
         <div class="el tx rv" style="left:382.44px;top:571.73px;width:601.13px;height:50.47px;--d:0ms">
           <div class="tx-in">
-            <p class="t-petrona-43-1">katampi serat saking</p>
+            <p class="t-petrona-43-1">A Love Letter From</p>
           </div>
         </div>
         <div class="el tx rv" style="left:191.43px;top:639.2px;width:983.13px;height:211.27px;--d:110ms">
           <div class="tx-in">
-            <p class="t-edwardian-176-1">Rio &amp; Syiva</p>
+            <p class="t-edwardian-176-1">Syiva &amp; Rio</p>
           </div>
         </div>
-        <div class="el tx rv" style="left:516.85px;top:1641.49px;width:332.3px;height:51.78px;--d:220ms">
+        <div class="el tx rv" style="left:413px;top:1641.49px;width:540px;height:51.78px;--d:220ms">
           <div class="tx-in">
-            <p class="t-petrona-38-1"><button type="button" class="open-btn" id="btn-open" data-goto>( buka surat )</button></p>
+              <p class="t-petrona-38-1"><?= !empty($invite) ? ucwords(esc($invite)) : 'Bapak/Ibu/Saudara/i'; ?></p>
+            <p class="t-petrona-38-1"><button type="button" class="open-btn" id="btn-open" data-goto>( open the invitation )</button></p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
@@ -1121,25 +1313,37 @@
 
       <!-- ================= BAGIAN 1: PEMBUKA: tanggal, judul, nama mempelai ================= -->
       <section class="sec" data-index="0" style="height:2684px;background:#3b1205">
-        <!-- LATAR BAGIAN INI: ganti nama file di src; atur opacity di style -->
+        <!-- LATAR BAGIAN INI: bunga-bunga saja tanpa ukiran kayu -->
         <div class="layer">
-          <img src="assets/images/4fcb63a0625e21e24efa6f6076bb3619.png" alt="" draggable="false" style="top:-70.15px;left:-321.5px;width:2070.79px;height:2984.92px">
+          <img src="assets/images/1411fe1067839e18f8e41a4149009c9b.jpg" alt="" draggable="false" style="top:0px;left:-724.7px;width:4187.16px;height:2918.22px">
         </div>
-        <div class="el tx rv" style="left:495.26px;top:2023.95px;width:422.37px;height:56.75px;--d:0ms">
+        <div class="el im rv" style="left:-40px;top:60px;width:520px;height:960px;--d:0ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:0px;left:0px;width:520px;height:960px">
+        </div>
+        <div class="el im rv" style="left:820px;top:140px;width:540px;height:880px;--d:80ms">
+          <img src="assets/images/7f0db09585b879a0f0182a17451ec1df.png" alt="" draggable="false" style="top:-120px;left:-140px;width:980px;height:980px">
+        </div>
+        <div class="el im rv" style="left:-80px;top:1480px;width:680px;height:980px;--d:160ms">
+          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-80px;left:-60px;width:820px;height:1180px">
+        </div>
+        <div class="el im rv" style="left:800px;top:1540px;width:560px;height:940px;--d:200ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:0px;left:0px;width:560px;height:940px;transform:scaleX(-1)">
+        </div>
+        <div class="el tx rv" style="left:471.86px;top:2023.95px;width:422.37px;height:56.75px;--d:0ms">
           <div class="tx-in">
             <p class="t-petrona-47-1">09.01.2027</p>
           </div>
         </div>
-        <div class="el tx rv" style="left:471.86px;top:1093.13px;width:485.53px;height:115.87px;--d:110ms">
+        <div class="el tx rv" style="left:333px;top:1093.13px;width:700px;height:115.87px;--d:110ms">
           <div class="tx-in">
-            <p class="t-petrona-48-1">Pahargyan Pernikahan</p>
+            <p class="t-petrona-48-1" style="letter-spacing:0.14em">THE WEDDING OF</p>
           </div>
         </div>
-        <div class="el tx rv" style="left:336.13px;top:1321.79px;width:693.74px;height:589.37px;--d:220ms">
+        <div class="el tx rv" style="left:336.13px;top:1280px;width:693.74px;height:589.37px;--d:220ms">
           <div class="tx-in">
-            <p class="t-edwardian-184-1">Rio</p>
-            <p class="t-edwardian-184-1">&amp;</p>
             <p class="t-edwardian-184-1">Syiva</p>
+            <p class="t-edwardian-184-1">&amp;</p>
+            <p class="t-edwardian-184-1">Rio</p>
           </div>
         </div>
       </section>
@@ -1187,7 +1391,7 @@
           <img src="assets/images/921d4b98484b2e285bfa66144904a510.svg" alt="" draggable="false" style="top:0px;left:0px;width:202.4px;height:208.66px">
         </div>
         <div class="music-player rv" data-index="music" style="--d:550ms">
-          <p class="music-player-title">Ketuk untuk putar lagu</p>
+          <p class="music-player-title">Aku Jeje – The Story of Falling in Love</p>
           <input class="music-progress" type="range" min="0" max="100" value="18" aria-label="Progress lagu">
           <div class="music-controls">
             <button type="button" class="music-control" data-music-action="shuffle" aria-label="Acak lagu">
@@ -1207,7 +1411,8 @@
             </button>
           </div>
         </div>
-        <iframe id="music-youtube" src="https://youtube.com/embed/NVY60XJuGKs?enablejsapi=1&amp;start=24&amp;rel=0&amp;playsinline=1" title="Pemutar lagu" allow="autoplay; encrypted-media"></iframe>
+        <audio id="music-audio" src="https://raw.githubusercontent.com/wandidigiwed-lang/tes-mp3/main/music.mp3" preload="metadata"></audio>
+        <!--<iframe id="music-youtube" src="https://youtube-nocookie.com/embed/GLaQ12Ppqts?enablejsapi=1&amp;start=24&amp;rel=0&amp;playsinline=1" title="Pemutar lagu" allow="autoplay; encrypted-media" allowfullscreen></iframe>-->
       </section>
 
       <!-- ================= BAGIAN 3: UNDANGAN: kalimat pengundang + tanggal & lokasi singkat ================= -->
@@ -1254,37 +1459,16 @@
             <div class="el im" style="left:0px;top:0px;width:598.9px;height:826.75px">
               <img src="assets/images/4508fb0db9877c29e91868ab255b1222.png" alt="" draggable="false" style="top:0px;left:0px;width:598.9px;height:826.75px">
             </div>
-            <div class="el tx" style="left:127.58px;top:201.92px;width:343.75px;height:70.92px">
+            <div class="el tx" style="left:97.58px;top:201.92px;width:403.75px;height:70.92px">
               <div class="tx-in">
-                <p class="t-petrona-30-1">Pahargyan Pernikahan</p>
+                <p class="t-petrona-30-1" style="letter-spacing:0.12em">THE WEDDING OF</p>
               </div>
             </div>
             <div class="el tx" style="left:121.37px;top:297.27px;width:356.16px;height:376.9px">
               <div class="tx-in">
-                <p class="t-edwardian-117-1">Rio</p>
-                <p class="t-edwardian-117-1">&amp;</p>
                 <p class="t-edwardian-117-1">Syiva</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:686.41px;top:862.18px;width:551.86px;height:716.7px;--d:330ms">
-          <div class="grp-in" style="width:238.69px;height:309.99px;transform:scale(2.312)">
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/a92955f12f89a7e730feed9749ac08a1.png) -->
-            <div class="el im" style="left:0px;top:0px;width:238.7px;height:310px">
-              <img src="assets/images/a92955f12f89a7e730feed9749ac08a1.png" alt="" draggable="false" style="top:0px;left:0px;width:238.7px;height:310px">
-            </div>
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:24.71px;top:25.6px;width: 176.53px;height: 212.43px;transform: rotate(354deg);" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci2-1-0"><path d="M0 0H64V64H0z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci2-1-0)"><image href="https://drive.google.com/thumbnail?id=1bw8cTctefnxoVdf3rsT0-PE8HfbBWdVS&sz=w2000" x="0" y="-6.65" width="70.88" height="70.88" preserveAspectRatio="none"/></g>
-            </svg>
-            <div class="el tx" style="left:38.29px;top:255.01px;width:177.65px;height:23.45px">
-              <div class="tx-in">
-                <p class="t-coalhand-19-1">#RioSyiva</p>
+                <p class="t-edwardian-117-1">&amp;</p>
+                <p class="t-edwardian-117-1">Rio</p>
               </div>
             </div>
           </div>
@@ -1316,12 +1500,12 @@
             </div>
             <div class="el tx" style="left:101.81px;top:226.26px;width:392.51px;height:30.4px">
               <div class="tx-in">
-                <p class="t-petrona-25-1">SABTU,</p>
+                <p class="t-petrona-25-1">On Saturday,</p>
               </div>
             </div>
             <div class="el tx" style="left:160.92px;top:293.48px;width:284.53px;height:68.39px">
               <div class="tx-in">
-                <p class="t-seasons-57-1">9</p>
+                <p class="t-seasons-57-1">9th</p>
               </div>
             </div>
             <div class="el tx" style="left:221.84px;top:453.99px;width:162.69px;height:68.39px">
@@ -1331,7 +1515,7 @@
             </div>
             <div class="el tx" style="left:60.84px;top:344.07px;width:468.38px;height:126.05px">
               <div class="tx-in">
-                <p class="t-edwardian-105-1">Januari</p>
+                <p class="t-edwardian-105-1">January</p>
               </div>
             </div>
           </div>
@@ -1373,49 +1557,62 @@
         <div class="layer">
           <img src="assets/images/5dab2166f534d4d6d1791350e0bcb4c6.jpg" alt="" draggable="false" style="top:0px;left:-111.24px;width:1903.02px;height:3382px">
         </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:472.64px;top:2032.18px;width:594.14px;height:760.43px;--d:0ms">
-          <div class="grp-in" style="width:502.02px;height:642.52px;transform:scale(1.1835)">
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:71.97px;top:86.93px;width:358.08px;height:468.67px" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci3-2-0"><path d="M32 0A32 32 0 1 0 32 64A32 32 0 1 0 32 0Z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci3-2-0)"><image href="https://drive.google.com/thumbnail?id=1jUHJKNWmrM5Xwzg8vNDjnsqIGG8IbTXu&sz=w2000" x="0" y="-16" width="64" height="96" preserveAspectRatio="xMidYMid slice"/></g>
-            </svg>
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/e0f33a2200fcdbed4a442aea3679ada9.png) -->
-            <div class="el im" style="left:0px;top:0px;width:502.03px;height:642.54px">
-              <img src="assets/images/e0f33a2200fcdbed4a442aea3679ada9.png" alt="" draggable="false" style="top:0px;left:0px;width:502.03px;height:642.54px">
-            </div>
+        <!-- CPP (Rio) — Desain Pembanding (Gunungan + Floral seperti referensi) -->
+        <!-- Ornamen garis atas + Nama panggilan Rio -->
+        <div class="el rv" style="left:433px;top:1910px;width:500px;height:40px;--d:0ms">
+          <svg viewBox="0 0 500 40" width="500" height="40" fill="none">
+            <line x1="20" y1="20" x2="195" y2="20" stroke="#8b5a3c" stroke-width="2" stroke-opacity="0.65"/>
+            <path d="M210 20 C222 8, 238 8, 250 20 C262 8, 278 8, 290 20 C278 32, 262 32, 250 20 C238 32, 222 32, 210 20 Z" stroke="#8b5a3c" stroke-width="2" fill="none"/>
+            <line x1="305" y1="20" x2="480" y2="20" stroke="#8b5a3c" stroke-width="2" stroke-opacity="0.65"/>
+          </svg>
+        </div>
+        <div class="el tx rv" style="left:383px;top:1945px;width:600px;height:145px;--d:60ms">
+          <div class="tx-in">
+            <p class="t-edwardian-133-1" style="color:#621c28">Rio</p>
           </div>
         </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/570349d68ddbca3bb2298a5cf3fc9153.png) -->
-        <div class="el im rv" style="left:280.35px;top:2233.28px;width:455.52px;height:611px;--d:110ms">
-          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-62.7px;left:-45.6px;width:543.99px;height:781.99px">
+        <!-- Ranting bunga kiri & kanan -->
+        <div class="el im rv" style="left:-30px;top:1970px;width:360px;height:620px;--d:100ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:0px;left:0px;width:360px;height:620px">
         </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/0dd71ae1c5213d2124754ec8c28066ac.png) -->
-        <div class="el im rv" style="left:538.61px;top:2634.57px;width:209.71px;height:209.71px;--d:220ms">
-          <img src="assets/images/0dd71ae1c5213d2124754ec8c28066ac.png" alt="" draggable="false" style="top:0px;left:0px;width:209.71px;height:209.71px">
+        <div class="el im rv" style="left:1036px;top:1970px;width:360px;height:620px;--d:100ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:0px;left:0px;width:360px;height:620px;transform:scaleX(-1)">
         </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/73479c54687c9d9e521cded12c30cef0.png) -->
-        <div class="el im rv" style="left:858.5px;top:1942.94px;width:373px;height:624.2px;--d:330ms">
-          <img src="assets/images/73479c54687c9d9e521cded12c30cef0.png" alt="" draggable="false" style="top:-160.45px;left:-185.13px;width:1065.43px;height:1065.43px">
+        <!-- Gunungan / Segitiga Batik Maroon & Krem di belakang foto -->
+        <div class="el rv" style="left:328px;top:2100px;width:710px;height:660px;--d:140ms">
+          <svg viewBox="0 0 730 690" width="710" height="660" fill="none">
+            <path d="M365 24 L696 660 L34 660 Z" fill="#f7efe5" stroke="#621c28" stroke-width="14" stroke-linejoin="round"/>
+            <path d="M365 56 L666 640 L64 640 Z" fill="none" stroke="#621c28" stroke-width="4" stroke-dasharray="10 6"/>
+            <path d="M365 110 C425 220, 495 310, 560 460 C495 450, 430 480, 365 560 C300 480, 235 450, 170 460 C235 310, 305 220, 365 110 Z" fill="#621c28" fill-opacity="0.14" stroke="#621c28" stroke-width="3"/>
+            <circle cx="365" cy="240" r="36" fill="none" stroke="#621c28" stroke-width="3"/>
+            <circle cx="365" cy="240" r="14" fill="#621c28" fill-opacity="0.35"/>
+          </svg>
         </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/5a30e44b6fa62d21447ddb848968fede.png) -->
-        <div class="el im rv" style="left:635.17px;top:2655.34px;width:596.33px;height:206.72px;--d:440ms">
-          <img src="assets/images/5a30e44b6fa62d21447ddb848968fede.png" alt="" draggable="false" style="top:-223.13px;left:0px;width:662.03px;height:662.03px">
+        <!-- Bunga samping kiri & kanan di belakang foto -->
+        <div class="el im rv" style="left:165px;top:2250px;width:440px;height:560px;--d:180ms">
+          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-40px;left:-40px;width:520px;height:720px">
         </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/12430e43407cedcd762cb2133a96d7b3.png) -->
-        <div class="el im rv" style="left:138.7px;top:2000.11px;width:495.62px;height:824.56px;--d:550ms">
-          <img src="assets/images/12430e43407cedcd762cb2133a96d7b3.png" alt="" draggable="false" style="top:0px;left:-143.12px;width:824.56px;height:824.56px">
+        <div class="el im rv" style="left:761px;top:2250px;width:440px;height:560px;--d:180ms">
+          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-40px;left:-40px;width:520px;height:720px;transform:scaleX(-1)">
+        </div>
+        <!-- Foto CPP (Rio) transparan di depan gunungan (diperbesar mendekati referensi) -->
+        <div class="el rv" style="left:253px;top:2045px;width:860px;height:745px;--d:220ms">
+          <img src="https://drive.google.com/thumbnail?id=1JARt7dcMmEO1Ol8lCiKDHknof6TJQpHH&sz=w2000" alt="dr. Sandy Caesario Widyatama" draggable="false" style="position:static;width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block;transform:scale(1.12);transform-origin:bottom center;filter:drop-shadow(0 10px 18px rgba(59,18,5,0.18))">
+        </div>
+        <!-- Rangkaian bunga di bagian bawah foto menutupi tepi bawah -->
+        <div class="el im rv" style="left:195px;top:2540px;width:520px;height:310px;--d:260ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:-210px;left:0px;width:520px;height:720px;transform:rotate(-78deg)">
+        </div>
+        <div class="el im rv" style="left:651px;top:2540px;width:520px;height:310px;--d:260ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:-210px;left:0px;width:520px;height:720px;transform:scaleX(-1) rotate(-78deg)">
         </div>
         <div class="el tx rv" style="left:138.7px;top:2862.28px;width:1090.7px;height:139.53px;--d:550ms">
           <div class="tx-in">
-            <p class="t-edwardian-117-2">Syiva Isfihanni Mulyana, S.M.</p>
+            <p class="t-edwardian-117-2" style="color:#621c28;text-align:center">dr. Sandy Caesario Widyatama</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:846.11px;top:3125.59px;width:385.39px;height:92.89px;--d:550ms">
+        <div class="el grp rv" style="left:490px;top:3125.59px;width:385.39px;height:92.89px;--d:550ms">
           <div class="grp-in" style="width:284.59px;height:68.59px;transform:scale(1.3542)">
             <!-- BENTUK / ORNAMEN (vektor) -->
             <svg class="el shape" style="left:0px;top:0px;width:284.59px;height:68.59px" viewBox="0 0 284.59 68.59" preserveAspectRatio="none">
@@ -1425,79 +1622,89 @@
               <rect x="0" y="0" width="284.59" height="68.59" rx="16" fill="#621c28"/>
             </svg>
             <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/d148b587b59be573fe373242aa611b79.svg) -->
-            <div class="el im" style="left:33.71px;top:19.02px;width:30.55px;height:30.55px">
+            <div class="el im" style="left:30px;top:19.02px;width:30.55px;height:30.55px">
               <img src="assets/images/d148b587b59be573fe373242aa611b79.svg" alt="" draggable="false" style="top:0px;left:0px;width:30.55px;height:30.55px">
             </div>
-            <div class="el tx" style="left:48.7px;top:16.45px;width:181.28px;height:36.69px">
+            <div class="el tx" style="left:66px;top:0px;width:198.59px;height:68.59px">
               <div class="tx-in">
-                <p class="t-petrona-30-2"><a href="https://instagram.com/syivaisfi" target="_blank" rel="noreferrer noopener">@syivaisfi</a></p>
+                <p class="t-petrona-30-2"><a href="https://instagram.com/sandycaesariow" target="_blank" rel="noreferrer noopener">@sandycaesariow</a></p>
               </div>
             </div>
           </div>
         </div>
-        <div class="el tx rv" style="left:239.89px;top:3019.36px;width:991.61px;height:88.68px;--d:550ms">
+        <div class="el tx rv" style="left:183px;top:3010px;width:1000px;height:88.68px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-37-1">Putri dari Bapak Drs. Mochamad Ganjar Mulyana</p>
-            <p class="t-petrona-37-1">dan Ibu Solihat Ambarwati</p>
+            <p class="t-petrona-37-1" style="text-align:center">Putra dari Bapak AKBP. (Purn.) Parlan, S.Pd., S.H., M.H</p>
+            <p class="t-petrona-37-1" style="text-align:center">dan Ibu Tri Mulyati, Bdn., S.ST., SKM., M.Kes</p>
+          </div>
+        </div>
+        <div class="el tx rv" style="left:183px;top:115px;width:1000px;height:105px;--d:0ms">
+          <div class="tx-in">
+            <p class="t-petrona-48-1" style="color:#000000;font-size:58px;letter-spacing:0.16em;font-weight:700">BRIDE &amp; GROOM</p>
+          </div>
+        </div>
+        <!-- CPW (Syiva) — Konsep Gunungan + Floral + Cutout setengah badan -->
+        <!-- Ornamen garis atas + Nama panggilan Syiva -->
+        <div class="el rv" style="left:433px;top:225px;width:500px;height:40px;--d:40ms;z-index:5">
+          <svg viewBox="0 0 500 40" width="500" height="40" fill="none">
+            <line x1="20" y1="20" x2="195" y2="20" stroke="#8b5a3c" stroke-width="2" stroke-opacity="0.65"/>
+            <path d="M210 20 C222 8, 238 8, 250 20 C262 8, 278 8, 290 20 C278 32, 262 32, 250 20 C238 32, 222 32, 210 20 Z" stroke="#8b5a3c" stroke-width="2" fill="none"/>
+            <line x1="305" y1="20" x2="480" y2="20" stroke="#8b5a3c" stroke-width="2" stroke-opacity="0.65"/>
+          </svg>
+        </div>
+        <div class="el tx rv" style="left:383px;top:260px;width:600px;height:145px;--d:80ms;z-index:5">
+          <div class="tx-in">
+            <p class="t-edwardian-133-1" style="color:#621c28">Syiva</p>
+          </div>
+        </div>
+        <!-- Ranting bunga kiri & kanan -->
+        <div class="el im rv" style="left:-30px;top:315px;width:360px;height:620px;--d:110ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:0px;left:0px;width:360px;height:620px">
+        </div>
+        <div class="el im rv" style="left:1036px;top:315px;width:360px;height:620px;--d:110ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:0px;left:0px;width:360px;height:620px;transform:scaleX(-1)">
+        </div>
+        <!-- Gunungan / Segitiga Batik Maroon & Krem di belakang foto -->
+        <div class="el rv" style="left:328px;top:445px;width:710px;height:660px;--d:150ms">
+          <svg viewBox="0 0 730 690" width="710" height="660" fill="none">
+            <path d="M365 24 L696 660 L34 660 Z" fill="#f7efe5" stroke="#621c28" stroke-width="14" stroke-linejoin="round"/>
+            <path d="M365 56 L666 640 L64 640 Z" fill="none" stroke="#621c28" stroke-width="4" stroke-dasharray="10 6"/>
+            <path d="M365 110 C425 220, 495 310, 560 460 C495 450, 430 480, 365 560 C300 480, 235 450, 170 460 C235 310, 305 220, 365 110 Z" fill="#621c28" fill-opacity="0.14" stroke="#621c28" stroke-width="3"/>
+            <circle cx="365" cy="240" r="36" fill="none" stroke="#621c28" stroke-width="3"/>
+            <circle cx="365" cy="240" r="14" fill="#621c28" fill-opacity="0.35"/>
+          </svg>
+        </div>
+        <!-- Bunga samping kiri & kanan di belakang foto -->
+        <div class="el im rv" style="left:165px;top:595px;width:440px;height:560px;--d:190ms">
+          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-40px;left:-40px;width:520px;height:720px">
+        </div>
+        <div class="el im rv" style="left:761px;top:595px;width:440px;height:560px;--d:190ms">
+          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-40px;left:-40px;width:520px;height:720px;transform:scaleX(-1)">
+        </div>
+        <!-- Foto CPW (Syiva) setengah badan di depan gunungan -->
+        <div class="el rv" style="left:253px;top:435px;width:860px;height:700px;--d:230ms">
+          <img src="https://drive.google.com/thumbnail?id=12hYb01bNZT2DTOfAaPcYlXTEDOJik3US&sz=w2000" alt="Syiva Isfihanni Mulyana, S.M." draggable="false" style="position:static;width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block;transform:scale(1.06);transform-origin:bottom center;filter:drop-shadow(0 10px 18px rgba(59,18,5,0.18))">
+        </div>
+        <!-- Rangkaian bunga di bagian bawah foto menutupi tepi bawah -->
+        <div class="el im rv" style="left:195px;top:885px;width:520px;height:310px;--d:270ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:-210px;left:0px;width:520px;height:720px;transform:rotate(-78deg)">
+        </div>
+        <div class="el im rv" style="left:651px;top:885px;width:520px;height:310px;--d:270ms">
+          <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:-210px;left:0px;width:520px;height:720px;transform:scaleX(-1) rotate(-78deg)">
+        </div>
+        <div class="el tx rv" style="left:138.7px;top:1210px;width:1090.7px;height:139.29px;--d:400ms">
+          <div class="tx-in">
+            <p class="t-edwardian-115-1" style="color:#621c28;text-align:center">Syiva Isfihanni Mulyana, S.M.</p>
+          </div>
+        </div>
+        <div class="el tx rv" style="left:183px;top:1358px;width:1000px;height:90.95px;--d:440ms">
+          <div class="tx-in">
+            <p class="t-petrona-38-2" style="text-align:center">Putri dari Bapak Drs. Mochamad Ganjar Mulyana</p>
+            <p class="t-petrona-38-2" style="text-align:center">dan Ibu Solihat Ambarwati</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:272.91px;top:464.77px;width:638.13px;height:816.73px;--d:550ms">
-          <div class="grp-in" style="width:495.09px;height:633.66px;transform:scale(1.2889)">
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/e0f33a2200fcdbed4a442aea3679ada9.png) -->
-            <div class="el im" style="left:0px;top:0px;width:495.11px;height:633.68px">
-              <img src="assets/images/e0f33a2200fcdbed4a442aea3679ada9.png" alt="" draggable="false" style="top:0px;left:0px;width:495.11px;height:633.68px">
-            </div>
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:70.98px;top:85.74px;width:353.14px;height:462.21px" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci3-4-0"><path d="M32 0A32 32 0 1 0 32 64A32 32 0 1 0 32 0Z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci3-4-0)"><image href="https://drive.google.com/thumbnail?id=13Oiv0IBJj6bjpmLkU9GeFlxv_bRgwz71&sz=w2000" x="2" y="-5" width="64" height="96" preserveAspectRatio="xMidYMid slice"/></g>
-            </svg>
-          </div>
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/7f0db09585b879a0f0182a17451ec1df.png) -->
-        <div class="el im rv" style="left:136.6px;top:387.18px;width:402.01px;height:670.42px;--d:550ms">
-          <img src="assets/images/7f0db09585b879a0f0182a17451ec1df.png" alt="" draggable="false" style="top:-172.33px;left:-197.45px;width:1144.31px;height:1144.31px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/570349d68ddbca3bb2298a5cf3fc9153.png) -->
-        <div class="el im rv" style="left:658.34px;top:722.39px;width:455.52px;height:611px;--d:550ms">
-          <img src="assets/images/570349d68ddbca3bb2298a5cf3fc9153.png" alt="" draggable="false" style="top:-62.7px;left:-45.6px;width:543.99px;height:781.99px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/0dd71ae1c5213d2124754ec8c28066ac.png) -->
-        <div class="el im rv" style="left:660.85px;top:1087.91px;width:225.24px;height:225.24px;--d:550ms">
-          <img src="assets/images/0dd71ae1c5213d2124754ec8c28066ac.png" alt="" draggable="false" style="top:0px;left:0px;width:225.24px;height:225.24px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/12430e43407cedcd762cb2133a96d7b3.png) -->
-        <div class="el im rv" style="left:701.45px;top:422.09px;width:527.95px;height:885.61px;--d:550ms">
-          <img src="assets/images/12430e43407cedcd762cb2133a96d7b3.png" alt="" draggable="false" style="top:0px;left:-163.35px;width:885.61px;height:885.61px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/5a30e44b6fa62d21447ddb848968fede.png) -->
-        <div class="el im rv" style="left:50.68px;top:1135.13px;width:632.32px;height:222.02px;--d:550ms">
-          <img src="assets/images/5a30e44b6fa62d21447ddb848968fede.png" alt="" draggable="false" style="top:-239.65px;left:-78.72px;width:711.05px;height:711.05px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/c263e618903e6b1e4a704ef9f30d8cf0.png) -->
-        <div class="el im rv" style="left:157.5px;top:806.04px;width:245.7px;height:423.45px;--d:550ms">
-          <img src="assets/images/c263e618903e6b1e4a704ef9f30d8cf0.png" alt="" draggable="false" style="top:0px;left:-59.74px;width:674.57px;height:1198.83px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/cf5c9bc85fdbfb0aa20fcc267da54432.png) -->
-        <div class="el im rv" style="left:953.71px;top:2311.38px;width:263.89px;height:454.81px;--d:550ms">
-          <img src="assets/images/cf5c9bc85fdbfb0aa20fcc267da54432.png" alt="" draggable="false" style="top:-8.37px;left:-418.79px;width:724.52px;height:1287.59px">
-        </div>
-        <div class="el tx rv" style="left:138.7px;top:1515.37px;width:917.82px;height:90.95px;--d:550ms">
-          <div class="tx-in">
-            <p class="t-petrona-38-2">Putra dari Bapak Parlan, S.Pd., S.H., M.H.</p>
-            <p class="t-petrona-38-2">dan Ibu Tri Mulyati, Bdn., S.ST., SKM., M.Kes.</p>
-          </div>
-        </div>
-        <div class="el tx rv" style="left:138.7px;top:1357.15px;width:1090.7px;height:139.29px;--d:550ms">
-          <div class="tx-in">
-            <p class="t-edwardian-115-1">dr. Sandy Caesario Widyatama</p>
-          </div>
-        </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:138.7px;top:1625.25px;width:369.41px;height:91.84px;--d:550ms;">
+        <div class="el grp rv" style="left:498px;top:1475px;width:369.41px;height:91.84px;--d:480ms;">
           <div class="grp-in" style="width:276.71px;height:68.79px;transform:scale(1.335)">
             <!-- BENTUK / ORNAMEN (vektor) -->
             <svg class="el shape" style="left:0px;top:0px;width:276.71px;height:68.79px" viewBox="0 0 276.71 68.79" preserveAspectRatio="none">
@@ -1507,24 +1714,19 @@
               <rect x="0" y="0" width="276.71" height="68.79" rx="16" fill="#621c28"/>
             </svg>
             <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/d148b587b59be573fe373242aa611b79.svg) -->
-            <div class="el im" style="left:32.06px;top:18.76px;width:30.13px;height:30.13px">
+            <div class="el im" style="left:30px;top:19.33px;width:30.13px;height:30.13px">
               <img src="assets/images/d148b587b59be573fe373242aa611b79.svg" alt="" draggable="false" style="top:0px;left:0px;width:30.13px;height:30.13px">
             </div>
-            <div class="el tx" style="left:81.57px;top:16.22px;width:178.11px;height:37.33px;">
+            <div class="el tx" style="left:66px;top:0px;width:190.71px;height:68.79px">
               <div class="tx-in">
-                <p class="t-petrona-31-1"><a href="https://instagram.com/sandycaesariow" target="_blank" rel="noreferrer noopener">@sandycaesariow</a></p>
+                <p class="t-petrona-31-1"><a href="https://instagram.com/syivaisfi" target="_blank" rel="noreferrer noopener">@syivaisfi</a></p>
               </div>
             </div>
           </div>
         </div>
-        <div class="el tx rv" style="left:538.61px;top:1739.75px;width:292.52px;height:159px;--d:550ms">
+        <div class="el tx rv" style="left:538.61px;top:1660px;width:292.52px;height:159px;--d:520ms">
           <div class="tx-in">
             <p class="t-edwardian-133-1">&amp;</p>
-          </div>
-        </div>
-        <div class="el tx rv" style="left:280.35px;top:163.53px;width:805.3px;height:159px;--d:550ms">
-          <div class="tx-in">
-            <p class="t-edwardian-133-1">Sang Pengantin</p>
           </div>
         </div>
       </section>
@@ -1539,22 +1741,22 @@
         <div class="el im rv" style="left:0px;top:-5.13px;width:1366px;height:83.67px;--d:0ms">
           <img src="assets/images/be3eb01deaa55057d14ee7ea36cf7e20.png" alt="" draggable="false" style="top:0px;left:0px;width:1366px;height:83.67px">
         </div>
-        <div class="el countdown rv" id="wedding-countdown" data-target="2027-01-09T15:00:00+07:00" role="timer" aria-label="Hitung mundur menuju akad Rio dan Syiva" style="left:279.8px;top:1278.8px;width:819.6px;height:204.9px;--d:110ms">
-          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="days">0</span><span class="countdown-label">HARI</span></div>
+        <div class="el countdown rv" id="wedding-countdown" data-target="2027-01-09T15:00:00+07:00" role="timer" aria-label="Hitung mundur menuju akad Syiva dan Rio" style="left:279.8px;top:1278.8px;width:819.6px;height:204.9px;--d:110ms">
+          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="days">0</span><span class="countdown-label">DAYS</span></div>
           <span class="countdown-separator" aria-hidden="true">:</span>
-          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="hours">00</span><span class="countdown-label">JAM</span></div>
+          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="hours">00</span><span class="countdown-label">HOURS</span></div>
           <span class="countdown-separator" aria-hidden="true">:</span>
-          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="minutes">00</span><span class="countdown-label">MENIT</span></div>
+          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="minutes">00</span><span class="countdown-label">MINUTES</span></div>
           <span class="countdown-separator" aria-hidden="true">:</span>
-          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="seconds">00</span><span class="countdown-label">DETIK</span></div>
+          <div class="countdown-unit"><span class="countdown-value" data-countdown-unit="seconds">00</span><span class="countdown-label">SECONDS</span></div>
         </div>
         <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/23e43773831c88321c8e1def108b848d.jpg) -->
         <div class="el im rv" style="left:1060.9px;top:1278.8px;width:51.92px;height:33.86px;--d:220ms">
           <img src="assets/images/23e43773831c88321c8e1def108b848d.jpg" alt="" draggable="false" style="top:-1278.8px;left:-1569.85px;width:3009.53px;height:2097.48px">
         </div>
-        <div class="el tx rv" style="left:230.33px;top:1119.8px;width:905.34px;height:159px;--d:330ms">
+        <div class="el tx rv" style="left:230.33px;top:1160px;width:905.34px;height:110px;--d:330ms">
           <div class="tx-in">
-            <p class="t-edwardian-133-2">Hari yang Ditunggu</p>
+            <p class="t-petrona-48-1" style="font-size:64px;letter-spacing:0.18em;font-weight:700">COUNTDOWN</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
@@ -1564,14 +1766,14 @@
             <div class="el im" style="left:0px;top:0px;width:938.44px;height:1011.47px">
               <img src="assets/images/1e604887af2d4cf68d863b19a1036d11.png" alt="" draggable="false" style="top:0px;left:0px;width:938.44px;height:1011.47px">
             </div>
-            <div class="el tx" style="left:345.39px;top:225.29px;width:247.66px;height:39.33px">
+            <div class="el tx" style="left:219px;top:225.29px;width:500px;height:39.33px">
               <div class="tx-in">
-                <p class="t-petrona-33-1">SABTU,</p>
+                <p class="t-petrona-33-1">On Saturday,</p>
               </div>
             </div>
             <div class="el tx" style="left:345.39px;top:302.55px;width:247.66px;height:76px">
               <div class="tx-in">
-                <p class="t-seasons-64-1">9</p>
+                <p class="t-seasons-64-1">9th</p>
               </div>
             </div>
             <div class="el tx" style="left:345.39px;top:481.55px;width:247.66px;height:76px">
@@ -1581,7 +1783,12 @@
             </div>
             <div class="el tx" style="left:189.23px;top:358.43px;width:557.46px;height:140.53px">
               <div class="tx-in">
-                <p class="t-edwardian-117-3">Januari</p>
+                <p class="t-edwardian-117-3">January</p>
+              </div>
+            </div>
+            <div class="el tx" style="left:189.23px;top:768px;width:560px;height:40px">
+              <div class="tx-in">
+                <p class="t-petrona-33-1" style="font-size:24px;font-weight:600;letter-spacing:0.04em">On Saturday, January 9th 2027</p>
               </div>
             </div>
             <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/c5fc371328db9c73ae1d247294dd8d9d.png) -->
@@ -1730,71 +1937,30 @@
         <div class="layer">
           <img src="assets/images/db941dc5689df26c987a629dd9346820.jpg" alt="" draggable="false" style="top:0px;left:-141.91px;width:1649.81px;height:2933px">
         </div>
-        <div class="el tx rv" style="left:182.74px;top:565px;width:1000.52px;height:170px;--d:0ms">
-          <div class="tx-in">
-            <p class="t-petrona-42-1">Perjalanan cinta kami dimulai dari pertemuan sederhana. Di tengah banyak cerita, doa, dan kenangan, kami tumbuh bersama hingga akhirnya berjanji untuk melangkah seumur hidup.</p>
-          </div>
-        </div>
-        <!-- <div class="el im rv" style="left:453.45px;top:397px;width:459.1px;height:213.1px;--d:80ms">
-          <img src="assets/images/33a241c4-2a40-478a-a42f-86b9fe1824b0.svg" alt="" draggable="false" style="top:0px;left:0px;width:459.1px;height:213.1px;color:#ffffff;opacity:.9">
-        </div> -->
-        <!-- KELOMPOK elemen -->
-        <!-- <div class="el grp rv" style="left:304.35px;top:1501.76px;width:757.3px;height:153.15px;--d:110ms">
-          <div class="grp-in" style="width:757.3px;height:153.15px">
-            BENTUK / ORNAMEN (vektor)
-            <svg class="el shape" style="left:317.05px;top:0px;width:124.43px;height:153.15px" viewBox="0 0 52 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci7-6-0"><path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z"/></clipPath>
-              </defs>
-              <path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z" fill="#3a4028"/>
-            </svg>
-            BENTUK / ORNAMEN (vektor)
-            <svg class="el shape" style="left:474.34px;top:0px;width:124.43px;height:153.15px" viewBox="0 0 52 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci7-7-0"><path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z"/></clipPath>
-              </defs>
-              <path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z" fill="#8e685e"/>
-            </svg>
-            BENTUK / ORNAMEN (vektor)
-            <svg class="el shape" style="left:632.87px;top:0px;width:124.43px;height:153.15px" viewBox="0 0 52 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci7-8-0"><path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z"/></clipPath>
-              </defs>
-              <path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z" fill="#e8e0d5"/>
-            </svg>
-            BENTUK / ORNAMEN (vektor)
-            <svg class="el shape" style="left:158.53px;top:0px;width:124.43px;height:153.15px" viewBox="0 0 52 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci7-9-0"><path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z"/></clipPath>
-              </defs>
-              <path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z" fill="#581221"/>
-            </svg>
-            BENTUK / ORNAMEN (vektor)
-            <svg class="el shape" style="left:0px;top:0px;width:124.43px;height:153.15px" viewBox="0 0 52 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci7-10-0"><path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z"/></clipPath>
-              </defs>
-              <path d="M17.3427 1.50154C20 0.594948 23.0394 0 26.014 0C28.9887 0 31.8511 0.509956 34.4889 1.41655C34.5451 1.44489 34.6012 1.44489 34.6573 1.47321C44.5634 5.0996 51.8597 14.6755 52 25.8663V64H0V25.8946C0.140313 14.6189 7.32434 5.04293 17.3427 1.50154Z" fill="#620608"/>
-            </svg>
-          </div>
-        </div>
-        GAMBAR/FOTO: ganti nama file di src (assets/images/dresscode.png)
-        <div class="el im rv" style="left:403.45px;top:667.25px;width:559.1px;height:703.27px;--d:220ms">
-          <img src="assets/images/dresscode.png" alt="" draggable="false" style="top:0px;left:0px;width:559.1px;height:703.27px">
-        </div> -->
-        <div class="el tx rv" style="left:230.4px;top:211.63px;width:905.21px;height:185.48px;--d:330ms">
+        <div class="el tx rv" style="left:230.4px;top:170px;width:905.21px;height:185.48px;--d:0ms">
           <div class="tx-in">
             <p class="t-edwardian-155-1">Love Story</p>
           </div>
         </div>
-        <div class="el im rv" style="left:403.45px;top:980px;width:559.1px;height:703.27px;--d:220ms">
-          <img src="assets/images/dresscode.png" alt="" draggable="false" style="top:0px;left:0px;width:559.1px;height:703.27px">
-        </div>
-        <div class="el im rv" style="left:188.45px;top:1113px;width:202.4px;height:208.66px;--d:280ms">
-          <img src="assets/images/921d4b98484b2e285bfa66144904a510.svg" alt="" draggable="false" style="top:0px;left:0px;width:202.4px;height:208.66px;color:#ffffff;transform:rotate(-28deg);opacity:.72">
-        </div>
-        <div class="el im rv" style="left:975.15px;top:1113px;width:202.4px;height:208.66px;--d:290ms">
-          <img src="assets/images/921d4b98484b2e285bfa66144904a510.svg" alt="" draggable="false" style="top:0px;left:0px;width:202.4px;height:208.66px;color:#ffffff;transform:rotate(28deg);opacity:.72">
+        <div class="el rv" style="left:143px;top:390px;width:1080px;height:1370px;--d:120ms">
+          <div style="display:flex;flex-direction:column;gap:28px;text-align:center">
+            <div style="background:rgba(58,64,40,0.48);border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:30px 44px">
+              <p class="t-petrona-33-1" style="color:#ffffff;font-style:italic;font-size:36px;margin-bottom:10px">When We Meet</p>
+              <p class="t-petrona-42-1" style="font-size:30px;line-height:1.45">Berawal dari perantara teman kami berdua di Instagram, kami akhirnya bertemu langsung saat Syiva bertugas lapangan di tempat Sandy bekerja.</p>
+            </div>
+            <div style="background:rgba(58,64,40,0.48);border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:30px 44px">
+              <p class="t-petrona-33-1" style="color:#ffffff;font-style:italic;font-size:36px;margin-bottom:10px">Becoming Us</p>
+              <p class="t-petrona-42-1" style="font-size:30px;line-height:1.45">Dimulai pada bulan Februari 2026, perkenalan singkat ini cepat berkembang menjadi komitmen serius hingga berujung lamaran empat bulan berselang.</p>
+            </div>
+            <div style="background:rgba(58,64,40,0.48);border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:30px 44px">
+              <p class="t-petrona-33-1" style="color:#ffffff;font-style:italic;font-size:36px;margin-bottom:10px">A Sacred Promise</p>
+              <p class="t-petrona-42-1" style="font-size:30px;line-height:1.45">Atas kehendak dan ridhoNya, kami melangkah ke ikatan yang tak terduga lewat prosesi lamaran yang khidmat.</p>
+            </div>
+            <div style="background:rgba(58,64,40,0.48);border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:30px 44px">
+              <p class="t-petrona-33-1" style="color:#ffffff;font-style:italic;font-size:36px;margin-bottom:10px">Our Forever Begins</p>
+              <p class="t-petrona-42-1" style="font-size:30px;line-height:1.45">Kami bertemu karena memang sudah ditakdirkan berjodoh. Kini saatnya kami mengikrarkan janji suci pernikahan, karena seperti kata Sayidina Ali bin Abi Thalib, &ldquo;Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.&rdquo;</p>
+            </div>
+          </div>
         </div>
         <!-- KELOMPOK elemen -->
         <div class="el grp rv" style="left:211.77px;top:2587.07px;width:942.46px;height:691.86px;--d:440ms">
@@ -1824,8 +1990,7 @@
         </div>
         <div class="el tx rv" style="left:136.6px;top:2260.71px;width:1092.8px;height:88.68px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-37-2">Harap konfirmasi kehadiran Bapak/Ibu/Saudara/I</p>
-            <p class="t-petrona-37-2">pada Sabtu, 9 Januari 2027</p>
+            <p class="t-petrona-37-2">Fill out the RSVP form below and let us know you’re in</p>
           </div>
         </div>
         <!-- KELOMPOK elemen -->
@@ -1840,7 +2005,7 @@
             </svg>
             <div class="el tx" style="left:26.34px;top:21.54px;width:488.66px;height:49.79px">
               <div class="tx-in">
-                <p class="t-petrona-41-1"><a class="rsvp-scroll-link" href="#guestbook-form">Konfirmasi Di Sini</a></p>
+                <p class="t-petrona-41-1"><a class="rsvp-scroll-link" href="#guestbook-form">click here</a></p>
               </div>
             </div>
           </div>
@@ -1928,44 +2093,76 @@
         </div>
         <div class="el tx rv" style="left:136.6px;top:383.98px;width:1092.8px;height:191.6px;--d:550ms">
           <div class="tx-in">
-            <p class="t-edwardian-160-1">Ucapan &amp; Doa</p>
+            <p class="t-edwardian-160-1">Best Wishes</p>
           </div>
         </div>
         <div class="el tx rv" style="left:117.21px;top:625.13px;width:1131.58px;height:128.68px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-41-3">Kami akan sangat berbahagia apabila Bapak/Ibu/Saudara/i berkenan menyampaikan ucapan dan doa restu untuk kami dalam mengawali perjalanan baru sebagai pasangan suami istri</p>
+            <p class="t-petrona-41-3">Leave us your beautiful wishes and most sincere prayers here as we so excited to embark on this new journey together</p>
           </div>
         </div>
-        <div id="guestbook-form" class="el guestbook rv" style="left:207.03px;top:1264.34px;width:951.93px;min-height:832.94px;--d:550ms">
-          <h2 class="guestbook-title">RSVP &amp; Ucapan</h2>
-          <form id="guestbook-form-fields">
+        <div id="guestbook-form" class="el guestbook rv rsvp-body not_going" style="left:207.03px;top:1264.34px;width:951.93px;min-height:832.94px;--d:550ms">
+          <h2 class="guestbook-title">RSVP &amp; WISHES</h2>
+          <form id="tambahdata" class="rsvp-form" method="POST">
+            <input type="hidden" id="csrf_name" value="<?= csrf_token() ?>">
+            <input type="hidden" id="csrf_hash" value="<?= csrf_hash() ?>">
+            <input type="hidden" name="status" value="">
+            <input type="hidden" name="rsvp_amount" value="1">
+            <input type="hidden" name="guest" value="1">
+            <input type="hidden" name="selected_event_all" value="check_all">
             <fieldset style="border:0;padding:0;margin:0">
-              <legend class="guestbook-label">Apakah Anda akan hadir?</legend>
+              <legend class="guestbook-label">Will you attend</legend>
               <div class="guestbook-options">
                 <label class="guestbook-option">
-                  <input type="radio" name="rsvp" value="Hadir" required>
-                  <span>Hadir</span>
+                  <input type="radio" name="rsvp_status" value="going" required>
+                  <span class="going">YES</span>
                 </label>
                 <label class="guestbook-option">
-                  <input type="radio" name="rsvp" value="Tidak hadir" required>
-                  <span>Tidak hadir</span>
+                  <input type="radio" name="rsvp_status" value="not_going" required>
+                  <span class="not_going">NO</span>
                 </label>
               </div>
             </fieldset>
+            <!-- WISH -->
             <div class="guestbook-fields" id="guestbook-details" hidden>
               <label>
-                Nama
-                <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Masukkan nama Anda" required disabled>
+                Name
+                <input type="text" name="name" id="nama" class="guest-name" autocomplete="name" maxlength="80" placeholder="Name" value="Name" required disabled>
               </label>
               <label>
-                Ucapan atau doa
-                <textarea name="message" maxlength="1000" placeholder="Tuliskan ucapan atau doa untuk kedua mempelai" required disabled></textarea>
+                Wishes &amp; Prayers
+                <textarea name="comment" id="komentar" maxlength="1000" placeholder="Write your wishes and prayers for the bride and groom" required disabled></textarea>
               </label>
-              <button class="guestbook-submit" type="submit">Kirim Ucapan</button>
+              <button class="guestbook-submit rsvp-confirm-btn confirm submit" id="tombolsimpan" type="submit">Send Wishes</button>
             </div>
           </form>
-          <p class="guestbook-note">Konfirmasi hanya ditampilkan di halaman ini dan tidak disimpan.</p>
-          <p id="guestbook-confirmation" class="guestbook-confirmation" role="status" aria-live="polite" hidden></p>
+          <p id="guestbook-error" class="guestbook-error" role="alert" hidden></p>
+          <div id="guestbook-confirmation" class="guestbook-confirmation rsvp-message-wrap" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <!-- TEMPAT MENAMPILKAN DAFTAR PESAN / UCAPAN TAMU -->
+        <div class="el guestbook-wishes rv" style="left:207.03px;top:2195px;width:951.93px;height:425px;--d:550ms">
+          <h3 class="guestbook-wishes-title">WISHES &amp; PRAYERS</h3>
+          <div id="scroll-komen" class="guestbook-wishes-scroll">
+            <div id="list-komen">
+                  <div class="item-komen">
+                    <div class="komen-card">
+                      <div class="komen-name">Tess</div>
+                      <div class="komen-text">Test Comment</div>
+                    </div>
+                  </div>
+                <div id="no-comment" class="komen-empty">Belum ada ucapan...</div>
+              <!-- Contoh struktur tiap item pesan untuk integrasi database:
+              <div class="item-komen">
+                <div class="komen-card">
+                  <div class="komen-name">Nama Pengirim</div>
+                  <div class="komen-text">Isi ucapan &amp; doa...</div>
+                </div>
+              </div>
+              
+              <div id="no-comment" class="komen-empty">Belum ada ucapan...</div> -->
+            </div>
+          </div>
         </div>
         <!-- BENTUK / ORNAMEN (vektor) -->
         <svg class="el shape rv" style="left:136.6px;top:3846.96px;width:530.54px;height:294.14px;--d:550ms" viewBox="0 0 64 64" preserveAspectRatio="none">
@@ -1974,11 +2171,11 @@
           </defs>
           <path d="M0 0H64V64H0z" fill="#671829"/>
         </svg>
-        <div class="el tx rv" style="left:154.88px;top:3880.16px;width:493.97px;height:126.71px;--d:550ms">
+        <div class="el tx rv" style="left:154.88px;top:3875px;width:493.97px;height:140px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-35-1">Bank BCA</p>
-            <p class="t-petrona-35-2">a.n. Raden Ramawijaya</p>
-            <p class="t-petrona-35-2">No. Rekening: 1234567890</p>
+            <p class="t-petrona-35-1" style="font-size:30px">BANK CIMB NIAGA SYARIAH</p>
+            <p class="t-petrona-35-2" style="font-size:26px;margin-top:8px">a.n. SYIVA ISFIHANNI MULYANA</p>
+            <p class="t-petrona-35-2" style="font-size:28px;margin-top:6px">763816328900</p>
           </div>
         </div>
         <!-- BENTUK / ORNAMEN (vektor) -->
@@ -1988,181 +2185,134 @@
           </defs>
           <path d="M0 0H64V64H0z" fill="#671829"/>
         </svg>
-        <div class="el tx rv" style="left:721.2px;top:3880.16px;width:494.07px;height:126.71px;--d:550ms">
+        <div class="el tx rv" style="left:721.2px;top:3875px;width:494.07px;height:140px;--d:550ms">
           <div class="tx-in">
-            <p class="t-petrona-35-1">Bank BCA</p>
-            <p class="t-petrona-35-2">a.n. Dewi Shinta</p>
-            <p class="t-petrona-35-2">No. Rekening: 0987654321</p>
+            <p class="t-petrona-35-1" style="font-size:30px">BANK CIMB NIAGA</p>
+            <p class="t-petrona-35-2" style="font-size:26px;margin-top:8px">a.n. SANDY CAESARIO WIDYATAMA</p>
+            <p class="t-petrona-35-2" style="font-size:28px;margin-top:6px">70902433600</p>
           </div>
         </div>
         <!-- TOMBOL SALIN: ubah data-copy (teks yang disalin), data-label (tulisan tombol), data-success (pesan sukses) -->
         <div class="el emb rv" style="left:201.6px;top:4045px;width:400px;height:68px;--d:550ms">
-          <button type="button" class="copy-btn" data-copy="1234567890" data-label="Salin No. Rekening" data-success="Berhasil Disalin!" style="display:flex;align-items:center;justify-content:center;gap:16px;background:#3b1205;color:#ffffff;font-size:32px;border-radius:12px;white-space:nowrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="11" height="12" rx="1.5"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"></path></svg><span>Salin No. Rekening</span></button>
+          <button type="button" class="copy-btn" data-copy="763816328900" data-label="Copy Account No." data-success="Copied!" style="display:flex;align-items:center;justify-content:center;gap:16px;background:#3b1205;color:#ffffff;font-size:32px;border-radius:12px;white-space:nowrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="11" height="12" rx="1.5"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"></path></svg><span>Copy Account No.</span></button>
         </div>
         <!-- TOMBOL SALIN: ubah data-copy (teks yang disalin), data-label (tulisan tombol), data-success (pesan sukses) -->
         <div class="el emb rv" style="left:768.2px;top:4045px;width:400px;height:68px;--d:550ms">
-          <button type="button" class="copy-btn" data-copy="0987654321" data-label="Salin No. Rekening" data-success="Berhasil Disalin!" style="display:flex;align-items:center;justify-content:center;gap:16px;background:#3b1205;color:#ffffff;font-size:32px;border-radius:12px;white-space:nowrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="11" height="12" rx="1.5"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"></path></svg><span>Salin No. Rekening</span></button>
+          <button type="button" class="copy-btn" data-copy="70902433600" data-label="Copy Account No." data-success="Copied!" style="display:flex;align-items:center;justify-content:center;gap:16px;background:#3b1205;color:#ffffff;font-size:32px;border-radius:12px;white-space:nowrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="11" height="12" rx="1.5"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"></path></svg><span>Copy Account No.</span></button>
         </div>
       </section>
 
-      <!-- ================= BAGIAN 10: KISAH KAMI ================= -->
-      <section class="sec" data-index="9" style="height:3257px;background:#000000">
-        <!-- LATAR BAGIAN INI: ganti nama file di src; atur opacity di style -->
+      <!-- ================= BAGIAN 10: OUR GALLERY & OUR FOOTAGE ================= -->
+      <section class="sec" data-index="9" style="height:2490px;background:#f7efe5">
         <div class="layer">
-          <img src="assets/images/1411fe1067839e18f8e41a4149009c9b.jpg" alt="" draggable="false" style="top:0px;left:-1653.62px;width:4673.25px;height:3257px">
+          <img src="assets/images/8dd898c59af80bcf51986ff5deffad81.png" alt="" draggable="false" style="top:0px;left:0px;width:1366px;height:2490px">
         </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:136.6px;top:422.49px;width:1092.8px;height:1473.75px;--d:0ms">
-          <div class="grp-in" style="width:1092.8px;height:1473.75px">
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/4508fb0db9877c29e91868ab255b1222.png) -->
-            <div class="el im" style="left:0px;top:0px;width:1092.8px;height:1473.75px">
-              <img src="assets/images/4508fb0db9877c29e91868ab255b1222.png" alt="" draggable="false" style="top:-17.39px;left:0px;width:1092.8px;height:1508.54px">
-            </div>
-            <div class="el tx" style="left:281.64px;top:275.27px;width:529.52px;height:299.47px">
-              <div class="tx-in">
-                <p class="t-edwardian-153-1">Rio &amp;</p>
-                <p class="t-edwardian-153-1">Syiva</p>
-              </div>
-            </div>
-            <div class="el tx" style="left:251.56px;top:604.36px;width:589.68px;height:648px">
-              <div class="tx-in">
-                <p class="t-petrona-40-1">Dengan penuh rasa syukur, kami akan mengawali perjalanan baru sebagai pasangan suami istri. Kami memohon doa restu dan kebahagiaan dari keluarga serta sahabat dalam menyertai hari istimewa kami.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="el tx rv" style="left:297.77px;top:248.92px;width:770.45px;height:159px;--d:110ms">
+        <!-- Our Gallery Title -->
+        <div class="el tx rv" style="left:236.23px;top:95px;width:893.54px;height:165px;--d:0ms">
           <div class="tx-in">
-            <p class="t-edwardian-133-2">Kisah Kami</p>
+            <p class="t-edwardian-160-2" style="color:#FFFFFF">Our Gallery</p>
           </div>
         </div>
-        <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-        <svg class="el shape rv" style="left:284.63px;top:1828.08px;width:499.84px;height:741.92px;--d:220ms" viewBox="0 0 260.16 386.16" preserveAspectRatio="none">
-          <defs>
-            <clipPath id="ci9-14-0"><path d="M260.16,386.16H0V0h260.16V386.16z"/></clipPath>
-            <clipPath id="ci9-14-1"><path d="M254.1613,5.5304l-1.8311,312.4817L6.0856,316.692L8.7642,5.5304H254.1613z"/></clipPath>
-          </defs>
-          <g clip-path="url(#ci9-14-0)"><image href="assets/images/80b2447613b3ccc79e6ebc4ef92369f9.png" x="0" y="-2.53" width="260.16" height="391.22" preserveAspectRatio="none"/></g>
-          <g clip-path="url(#ci9-14-1)"><image href="https://drive.google.com/thumbnail?id=13ft5OC2pPOEC8khzLxxRwCQvC7Zqgiip&sz=w2000" x="6.09" y="-39.57" width="248.08" height="440.87" preserveAspectRatio="none"/></g>
-        </svg>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:534.55px;top:2240.8px;width:591.92px;height:800.53px;--d:330ms">
-          <div class="grp-in" style="width:591.92px;height:800.53px">
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:46.04px;top:29.3px;width:499.84px;height:741.92px" viewBox="0 0 260.16 386.16" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci9-15-0"><path d="M260.16,386.16H0V0h260.16V386.16z"/></clipPath>
-                <clipPath id="ci9-15-1"><path d="M254.1613,5.5304l-1.8311,312.4817L6.0856,316.692L8.7642,5.5304H254.1613z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci9-15-0)"><image href="assets/images/80b2447613b3ccc79e6ebc4ef92369f9.png" x="0" y="-2.53" width="260.16" height="391.22" preserveAspectRatio="none"/></g>
-              <g clip-path="url(#ci9-15-1)"><image href="https://drive.google.com/thumbnail?id=1tsxvwNQoHHA7Vw_plOlA2R_FIU2BDjW6&sz=w2000" x="6.09" y="-22.3" width="248.08" height="440.87" preserveAspectRatio="none"/></g>
-            </svg>
-            <div class="el tx" style="left:54.57px;top:675.34px;width:398.89px;height:52.66px">
-              <div class="tx-in">
-                <p class="t-coalhand-44-1">#RioSyiva</p>
-              </div>
+        <!-- Floral Accents for Gallery -->
+        <div class="el im rv" style="left:50px;top:380px;width:280px;height:460px;--d:80ms">
+          <img src="assets/images/7f0db09585b879a0f0182a17451ec1df.png" alt="" draggable="false" style="top:-90px;left:-110px;width:620px;height:620px">
+        </div>
+        <div class="el im rv" style="left:1036px;top:380px;width:280px;height:460px;--d:80ms">
+          <img src="assets/images/7f0db09585b879a0f0182a17451ec1df.png" alt="" draggable="false" style="top:-90px;left:-110px;width:620px;height:620px;transform:scaleX(-1)">
+        </div>
+        <!-- Main Gallery Photo Frame (1:1 / persegi) -->
+        <div class="el rv" style="left:333px;top:280px;width:700px;height:700px;--d:160ms">
+          <div style="width:100%;height:100%;border-radius:20px;overflow:hidden;border:6px solid #ffffff;box-shadow:0 18px 42px rgba(59,18,5,0.22);background:#e8dfd4">
+            <img id="gallery-main-img" src="https://drive.google.com/thumbnail?id=1fZmQxereMam4Y2dS1pvELBak6ucJS2ic&sz=w2000" alt="Our Gallery" draggable="false" style="position:static;width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+          </div>
+        </div>
+        <!-- Thumbnail Slider (14 foto, rasio asli portrait/landscape, terlihat full tanpa cover) -->
+        <div class="el rv" style="left:93px;top:1015px;width:1180px;height:185px;--d:240ms">
+          <div style="display:flex;align-items:center;gap:14px;width:100%;height:100%">
+            <button type="button" id="gallery-prev" aria-label="Previous photos" style="width:52px;height:52px;flex:0 0 auto;border-radius:999px;border:2px solid #621c28;background:rgba(255,255,255,0.92);color:#621c28;font-size:32px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center">&#8249;</button>
+            <div id="gallery-thumbs" style="display:flex;align-items:center;gap:18px;flex:1 1 auto;height:100%;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:8px 4px">
+              <!-- Foto 1 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=13ft5OC2pPOEC8khzLxxRwCQvC7Zqgiip&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=13ft5OC2pPOEC8khzLxxRwCQvC7Zqgiip&sz=w800" alt="Gallery 12" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 2 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1tsxvwNQoHHA7Vw_plOlA2R_FIU2BDjW6&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1tsxvwNQoHHA7Vw_plOlA2R_FIU2BDjW6&sz=w800" alt="Gallery 13" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 3 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1MlwUAwgBUe12MIuqtpvospGI2U1TgsB7&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1MlwUAwgBUe12MIuqtpvospGI2U1TgsB7&sz=w800" alt="Gallery 10" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 4 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1rOfi1HBBsBrTtZgpoRMQjGiUjc8u2J80&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1rOfi1HBBsBrTtZgpoRMQjGiUjc8u2J80&sz=w800" alt="Gallery 11" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 5 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1JxswjFXlvVHv9YsghxLSotoH2Mt_B4q3&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1JxswjFXlvVHv9YsghxLSotoH2Mt_B4q3&sz=w800" alt="Gallery 5" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 6 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1J55fENxDCQq8I3yaZRAoyqH1nlf09GN4&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1J55fENxDCQq8I3yaZRAoyqH1nlf09GN4&sz=w800" alt="Gallery 6" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 7 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1f93GrnBC46pvsKjQu1i2Y4SVwiN4WFCE&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1f93GrnBC46pvsKjQu1i2Y4SVwiN4WFCE&sz=w800" alt="Gallery 7" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 8 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1i14CdREKQYdNPBXOJBnR1IFDvScyVYcZ&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1i14CdREKQYdNPBXOJBnR1IFDvScyVYcZ&sz=w800" alt="Gallery 8" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 9 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1TytMXGW1-jHawEBsy-Z_juZJzY8yww-y&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1TytMXGW1-jHawEBsy-Z_juZJzY8yww-y&sz=w800" alt="Gallery 9" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 10 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1jeEzhUWkHkZKhJ4IlGYY9d5kh0bdsEVU&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1jeEzhUWkHkZKhJ4IlGYY9d5kh0bdsEVU&sz=w800" alt="Gallery 3" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 11 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1ZoaR8sPeHJJ2VtMOVbRNbMaIieM46rZI&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1ZoaR8sPeHJJ2VtMOVbRNbMaIieM46rZI&sz=w800" alt="Gallery 4" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 12 -->
+              <button type="button" class="gallery-thumb is-active" data-src="https://drive.google.com/thumbnail?id=1fZmQxereMam4Y2dS1pvELBak6ucJS2ic&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #621c28;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1fZmQxereMam4Y2dS1pvELBak6ucJS2ic&sz=w800" alt="Gallery 1" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 13 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1vcFLAseT6J0jJC1Zx_gKlFKuXnNwd7OC&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1vcFLAseT6J0jJC1Zx_gKlFKuXnNwd7OC&sz=w800" alt="Gallery 2" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
+              <!-- Foto 14 -->
+              <button type="button" class="gallery-thumb" data-src="https://drive.google.com/thumbnail?id=1bw8cTctefnxoVdf3rsT0-PE8HfbBWdVS&sz=w2000" style="height:156px;width:auto;padding:0;border:4px solid #ffffff;border-radius:14px;overflow:hidden;cursor:pointer;background:#e8dfd4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center">
+                <img src="https://drive.google.com/thumbnail?id=1bw8cTctefnxoVdf3rsT0-PE8HfbBWdVS&sz=w800" alt="Gallery 14" draggable="false" style="position:static;height:100%;width:auto;max-width:none;display:block">
+              </button>
             </div>
+            <button type="button" id="gallery-next" aria-label="Next photos" style="width:52px;height:52px;flex:0 0 auto;border-radius:999px;border:2px solid #621c28;background:rgba(255,255,255,0.92);color:#621c28;font-size:32px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center">&#8250;</button>
           </div>
         </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/be3eb01deaa55057d14ee7ea36cf7e20.png) -->
-        <div class="el im rv" style="left:0px;top:0px;width:1366px;height:78.25px;--d:440ms">
-          <img src="assets/images/be3eb01deaa55057d14ee7ea36cf7e20.png" alt="" draggable="false" style="top:-5.42px;left:0px;width:1366px;height:83.67px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/7f0db09585b879a0f0182a17451ec1df.png) -->
-        <div class="el im rv" style="left:683px;top:1779.57px;width:402.01px;height:670.42px;--d:550ms">
-          <img src="assets/images/7f0db09585b879a0f0182a17451ec1df.png" alt="" draggable="false" style="top:-172.33px;left:-197.45px;width:1144.31px;height:1144.31px">
-        </div>
-        <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/7f0db09585b879a0f0182a17451ec1df.png) -->
-        <div class="el im rv" style="left:239.53px;top:2449.98px;width:402.01px;height:670.42px;--d:550ms">
-          <img src="assets/images/7f0db09585b879a0f0182a17451ec1df.png" alt="" draggable="false" style="top:-172.33px;left:-197.45px;width:1144.31px;height:1144.31px">
-        </div>
-      </section>
-
-      <!-- ================= BAGIAN 11: POTRET KAMI (galeri foto) ================= -->
-      <section class="sec" data-index="10" style="height:2359px;background:#f7efe5">
-        <!-- LATAR BAGIAN INI: ganti nama file di src; atur opacity di style -->
-        <div class="layer">
-          <img src="assets/images/8dd898c59af80bcf51986ff5deffad81.png" alt="" draggable="false" style="top:-4.47px;left:0px;width:1366px;height:2367.93px">
-        </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:163.19px;top:359.81px;width:490.85px;height:697.71px;--d:0ms">
-          <div class="grp-in" style="width:490.85px;height:697.71px">
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/0f9a5a1dd96e0d1caf496a01707c33c6.png) -->
-            <div class="el im" style="left:0px;top:0px;width:490.85px;height:697.71px">
-              <img src="assets/images/0f9a5a1dd96e0d1caf496a01707c33c6.png" alt="" draggable="false" style="top:0px;left:0px;width:490.85px;height:697.71px">
-            </div>
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:88.93px;top:110.08px;width:283px;height:439.78px" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci10-16-0"><path d="M0 0H64V64H0z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci10-16-0)"><image href="https://drive.google.com/thumbnail?id=1fZmQxereMam4Y2dS1pvELBak6ucJS2ic&sz=w2000" x="-1.15" y="0" width="66.3" height="64" preserveAspectRatio="xMidYMid slice"/></g>
-            </svg>
-          </div>
-        </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:654.04px;top:1084.86px;width:559.94px;height:642.54px;--d:110ms">
-          <div class="grp-in" style="width:559.94px;height:642.54px">
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:105.8px;top:96.67px;width:337.18px;height:423.02px" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci10-17-0"><path d="M0 0H64V64H0z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci10-17-0)"><image href="https://drive.google.com/thumbnail?id=1JxswjFXlvVHv9YsghxLSotoH2Mt_B4q3&sz=w2000" x="0" y="-6.26" width="64" height="76.52" preserveAspectRatio="xMidYMid slice"/></g>
-            </svg>
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/d39b92ed9b53a10fce2f16d2ccea46f4.png) -->
-            <div class="el im" style="left:0px;top:0px;width:559.94px;height:642.54px">
-              <img src="assets/images/d39b92ed9b53a10fce2f16d2ccea46f4.png" alt="" draggable="false" style="top:0px;left:0px;width:559.94px;height:642.54px">
-            </div>
-          </div>
-        </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:683px;top:387.39px;width:502.03px;height:642.54px;--d:220ms">
-          <div class="grp-in" style="width:502.03px;height:642.54px">
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:71.97px;top:86.93px;width:358.08px;height:468.67px" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci10-18-0"><path d="M32 0A32 32 0 1 0 32 64A32 32 0 1 0 32 0Z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci10-18-0)"><image href="https://drive.google.com/thumbnail?id=1vcFLAseT6J0jJC1Zx_gKlFKuXnNwd7OC&sz=w2000" x="0" y="-4.67" width="64" height="73.34" preserveAspectRatio="xMidYMid slice"/></g>
-            </svg>
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/e0f33a2200fcdbed4a442aea3679ada9.png) -->
-            <div class="el im" style="left:0px;top:0px;width:502.03px;height:642.54px">
-              <img src="assets/images/e0f33a2200fcdbed4a442aea3679ada9.png" alt="" draggable="false" style="top:0px;left:0px;width:502.03px;height:642.54px">
-            </div>
-          </div>
-        </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:152.02px;top:1070.93px;width:502.03px;height:642.54px;--d:330ms">
-          <div class="grp-in" style="width:502.03px;height:642.54px">
-            <!-- BINGKAI FOTO: ganti nama file di <image href=...> -->
-            <svg class="el shape" style="left:71.97px;top:86.93px;width:358.08px;height:468.67px" viewBox="0 0 64 64" preserveAspectRatio="none">
-              <defs>
-                <clipPath id="ci10-19-0"><path d="M32 0A32 32 0 1 0 32 64A32 32 0 1 0 32 0Z"/></clipPath>
-              </defs>
-              <g clip-path="url(#ci10-19-0)"><image href="https://drive.google.com/thumbnail?id=1J55fENxDCQq8I3yaZRAoyqH1nlf09GN4&sz=w2000" x="0" y="-4.67" width="64" height="73.34" preserveAspectRatio="xMidYMid slice"/></g>
-            </svg>
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/e0f33a2200fcdbed4a442aea3679ada9.png) -->
-            <div class="el im" style="left:0px;top:0px;width:502.03px;height:642.54px">
-              <img src="assets/images/e0f33a2200fcdbed4a442aea3679ada9.png" alt="" draggable="false" style="top:0px;left:0px;width:502.03px;height:642.54px">
-            </div>
-          </div>
-        </div>
-        <div class="el tx rv" style="left:236.23px;top:168.21px;width:893.54px;height:191.6px;--d:440ms">
+        <!-- Our Footage Title -->
+        <div class="el tx rv" style="left:236.23px;top:1250px;width:893.54px;height:165px;--d:320ms">
           <div class="tx-in">
-            <p class="t-edwardian-160-2">Potret Kami</p>
+            <p class="t-edwardian-160-2" style="color:#FFFFFF">Our Footage</p>
           </div>
         </div>
-        <!-- KELOMPOK elemen -->
-        <div class="el grp rv" style="left:83.61px;top:1631.33px;width:1198.78px;height:559.47px;--d:550ms">
-          <div class="grp-in" style="width:1198.78px;height:559.47px">
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/5a30e44b6fa62d21447ddb848968fede.png) -->
-            <div class="el im" style="left:0px;top:185.15px;width:1198.78px;height:374.31px">
+        <!-- Video Player Container -->
+        <div class="el rv" style="left:163px;top:1450px;width:1040px;height:585px;--d:400ms">
+          <div style="position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;border:6px solid #ffffff;box-shadow:0 18px 42px rgba(59,18,5,0.22);background:#1b110d">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;"><video id="footage-video" controls playsinline webkit-playsinline preload="metadata" controlsList="nodownload" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: #1b110d; display: block;"><source src="https://raw.githubusercontent.com/wandidigiwed-lang/tes-mp3/main/Syiva-%26-Sandy-Prewedding-Video.mp4" type="video/mp4">Browser Anda tidak mendukung pemutar video HTML5.</video></div>
+          </div>
+        </div>
+        <div class="el tx rv" style="left:333px;top:2075px;width:700px;height:52px;--d:440ms">
+          <div class="tx-in">
+            <p class="t-petrona-33-1" style="color:#ffffff;font-size:34px;font-weight:500">#WeddingpRIOrityforSYIVA</p>
+          </div>
+        </div>
+        <!-- Bottom Floral -->
+        <div class="el grp rv" style="left:83.61px;top:2150px;width:1198.78px;height:340px;--d:500ms">
+          <div class="grp-in" style="width:1198.78px;height:340px">
+            <div class="el im" style="left:0px;top:40px;width:1198.78px;height:300px">
               <img src="assets/images/5a30e44b6fa62d21447ddb848968fede.png" alt="" draggable="false" style="top:-404.04px;left:0px;width:1198.78px;height:1198.78px">
-            </div>
-            <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/4f10a85b7560dcc8aaaf66afa0d40f94.png) -->
-            <div class="el im" style="left:273.38px;top:0px;width:652.02px;height:526.98px">
-              <img src="assets/images/4f10a85b7560dcc8aaaf66afa0d40f94.png" alt="" draggable="false" style="top:-530.12px;left:0px;width:652.02px;height:1159.15px">
             </div>
           </div>
         </div>
@@ -2182,19 +2332,26 @@
         <div class="el im rv" style="left:99px;top:116.54px;width:469.18px;height:878px;--d:110ms">
           <img src="assets/images/e499897dca16652ef75c1af9e00ac707.png" alt="" draggable="false" style="top:-47.68px;left:-42.07px;width:572.75px;height:1018.23px">
         </div>
-        <div class="el tx rv" style="left:313.89px;top:1324.53px;width:738.23px;height:159px;--d:220ms">
+        <div class="el tx rv" style="left:313.89px;top:1380px;width:738.23px;height:159px;--d:220ms">
           <div class="tx-in">
-            <p class="t-edwardian-133-2">Rio &amp; Syiva</p>
+            <p class="t-edwardian-133-2">Syiva &amp; Rio</p>
           </div>
         </div>
-        <div class="el tx rv" style="left:328.9px;top:1229.06px;width:708.2px;height:47.2px;--d:330ms">
+        <div class="el tx rv" style="left:328.9px;top:1550px;width:708.2px;height:48px;--d:260ms">
           <div class="tx-in">
-            <p class="t-petrona-40-2">KAMI YANG BERBAHAGIA</p>
+            <p class="t-petrona-40-2" style="font-size:28px;letter-spacing:0.08em;text-transform:none">#WeddingpRIOrityforSYIVA</p>
           </div>
         </div>
-        <div class="el tx rv" style="left:489.25px;top:659.62px;width:387.5px;height:240px;--d:440ms">
+        <div class="el tx rv" style="left:328.9px;top:940px;width:708.2px;height:60px;--d:330ms">
           <div class="tx-in">
-            <p class="t-edwardian-200-1">R</p>
+            <p class="t-petrona-40-2" style="font-size:52px;letter-spacing:0.22em">THANK YOU</p>
+          </div>
+        </div>
+        <div class="el rv" style="left:483px;top:620px;width:400px;height:280px;--d:440ms">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+            <div style="border:2px solid rgba(255,255,255,0.6);border-radius:999px;width:240px;height:240px;display:flex;align-items:center;justify-content:center;background:rgba(59,18,5,0.22)">
+              <p class="t-edwardian-200-1" style="font-size:132px;letter-spacing:0.02em;line-height:1">S&amp;R</p>
+            </div>
           </div>
         </div>
         <!-- GAMBAR/FOTO: ganti nama file di src (assets/images/921d4b98484b2e285bfa66144904a510.svg) -->
@@ -2205,14 +2362,9 @@
         <div class="el im rv" style="left:683px;top:1975.52px;width:202.4px;height:208.66px;--d:550ms">
           <img src="assets/images/921d4b98484b2e285bfa66144904a510.svg" alt="" draggable="false" style="top:0px;left:0px;width:202.4px;height:208.66px">
         </div>
-        <div class="el tx rv" style="left:497.9px;top:751.62px;width:387.5px;height:240px;--d:550ms">
+        <div class="el tx rv" style="left:193px;top:1050px;width:980px;height:220px;--d:550ms">
           <div class="tx-in">
-            <p class="t-edwardian-200-1">S</p>
-          </div>
-        </div>
-        <div class="el tx rv" style="left:221.13px;top:1049.1px;width:923.75px;height:125.4px;--d:550ms">
-          <div class="tx-in">
-            <p class="t-petrona-40-3">Kehadiran dan doa restu Anda adalah penyempurna momen bahagia kami. Terima kasih telah menjadi bagian dari perjalanan cinta dan cerita baru kami.</p>
+            <p class="t-petrona-40-3" style="line-height:1.35">We would like to express our gratitude for your presence and prayers in this special moment of our. We hope that you will be willing to attend and enjoy the entire series of our event.</p>
           </div>
         </div>
       </section>
@@ -2232,229 +2384,998 @@
       <div class="overlay" aria-hidden="true"></div>
     </main>
 
+    <input type="hidden" id="id_tamu_hidden" value="<?= esc($id_tamu ?? '') ?>">
+
+    <!-- SCRIPT INTEGRASI -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script>
-(function () {
-  "use strict";
-  var BASE = 1366;
-  var cover = document.getElementById("view-cover");
-  var invite = document.getElementById("view-invite");
-  var observers = [];
-  var countdown = document.getElementById("wedding-countdown");
+      $(document).ready(function () {
+        var $rsvpBody = $("#guestbook-form");
+        var $form = $("#tambahdata");
+        var $details = $("#guestbook-details");
+        var $errorBox = $("#guestbook-error");
+        var $confirmation = $("#guestbook-confirmation");
+        var $submitBtn = $("#tombolsimpan");
+        var defaultBtnLabel = $.trim($submitBtn.text()) || "Send Wishes";
 
-  if (countdown) {
-    var countdownTarget = Date.parse(countdown.getAttribute("data-target"));
-    if (isNaN(countdownTarget)) throw new Error("Tanggal hitung mundur tidak valid.");
-    function updateCountdown() {
-      var totalSeconds = Math.max(0, Math.floor((countdownTarget - Date.now()) / 1000));
-      var values = {
-        days: Math.floor(totalSeconds / 86400),
-        hours: Math.floor((totalSeconds % 86400) / 3600),
-        minutes: Math.floor((totalSeconds % 3600) / 60),
-        seconds: totalSeconds % 60
-      };
-      Object.keys(values).forEach(function (unit) {
-        var element = countdown.querySelector('[data-countdown-unit="' + unit + '"]');
-        element.textContent = unit === "days" ? String(values[unit]) : String(values[unit]).padStart(2, "0");
-      });
-    }
-    updateCountdown();
-    window.setInterval(updateCountdown, 1000);
-  }
+        var idTamu = $.trim($("#id_tamu_hidden").val() || "");
+        var storageKey = idTamu ? "rsvp_done_" + idTamu : "";
+        var isSubmitting = false;
+        var commentSaved = false;
+        var savedKomentar = "";
 
-  function fit(view) {
-    if (!view || view.hidden) return;
-    var stage = view.querySelector(".stage");
-    var canvas = view.querySelector(".canvas");
-    var w = document.documentElement.clientWidth || window.innerWidth;
-    var s = w / BASE;
-    var h = 0;
-    Array.prototype.forEach.call(canvas.querySelectorAll(":scope > .sec"), function (sec) {
-      h += parseFloat(sec.style.height) || sec.offsetHeight;
-    });
-    if (view === cover && w <= 900 && h > 0) {
-      var viewportHeight = document.documentElement.clientHeight || window.innerHeight;
-      s = Math.min(s, viewportHeight / h);
-      canvas.style.left = Math.max(0, (w - BASE * s) / 2) + "px";
-    } else {
-      canvas.style.left = "0px";
-    }
-    canvas.style.transform = "scale(" + s + ")";
-    stage.style.height = Math.ceil(h * s) + "px";
-  }
-  function fitAll() { fit(cover); fit(invite); }
+        var rsvpUrl = "<?= base_url('rsvp/save') ?>";
+        var komentarUrl = "<?= base_url('add_komentar') ?>";
 
-  function activate(view) {
-    Array.prototype.forEach.call(view.querySelectorAll(".el:not(.rv)"), function (el) {
-      el.classList.add("fade-in");
-    });
-    var revealElements = view.querySelectorAll(".rv, .fade-in");
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      Array.prototype.forEach.call(revealElements, function (el) { el.classList.add("is-active"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("is-active");
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-    Array.prototype.forEach.call(revealElements, function (el) { io.observe(el); });
-    observers.push(io);
-  }
+        function showError(msg) {
+          if (!msg) {
+            $errorBox.prop("hidden", true).text("");
+            return;
+          }
+          $errorBox.text(msg).prop("hidden", false);
+        }
 
-  var opened = false;
-  function openInvite() {
-    if (opened) return;
-    opened = true;
-    cover.classList.add("is-leaving");
-    setTimeout(function () {
-      cover.hidden = true;
-      invite.hidden = false;
-      window.scrollTo(0, 0);
-      fit(invite);
-      activate(invite);
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { invite.classList.add("is-ready"); });
-      });
-    }, 850);
-  }
+        function getCsrfPayload() {
+          var name = $("#csrf_name").val();
+          var hash = $("#csrf_hash").val();
+          var payload = {};
+          if (name) payload[name] = hash;
+          return payload;
+        }
 
-  var btn = document.getElementById("btn-open");
-  if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); openInvite(); });
+        function syncCsrf(res) {
+          if (!res || typeof res !== "object") return;
+          if (res.csrfHash) $("#csrf_hash").val(res.csrfHash);
+          else if (res.csrf_hash) $("#csrf_hash").val(res.csrf_hash);
+          else if (res.token) $("#csrf_hash").val(res.token);
+        }
 
-  // tombol salin rekening
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest(".copy-btn") : null;
-    if (!b) return;
-    var text = b.getAttribute("data-copy") || "";
-    var done = function () {
-      var label = b.querySelector("span");
-      if (label) label.textContent = b.getAttribute("data-success") || "Tersalin!";
-      setTimeout(function () {
-        if (label) label.textContent = b.getAttribute("data-label") || "Salin";
-      }, 2000);
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
-    } else { fallback(text); done(); }
-  });
-  function fallback(text) {
-    var t = document.createElement("textarea");
-    t.value = text; t.setAttribute("readonly", "");
-    t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
-    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
-    try { document.execCommand("copy"); } catch (err) {}
-    document.body.removeChild(t);
-  }
+        function appendWishCard(namaText, komentarText) {
+          $("#no-comment").hide();
+          var $item = $('<div class="item-komen"></div>');
+          var $card = $('<div class="komen-card"></div>');
+          $card.append($('<div class="komen-name"></div>').text(namaText));
+          $card.append($('<div class="komen-text"></div>').text(komentarText));
+          $item.append($card);
+          $("#list-komen").append($item);
 
-  var guestbookForm = document.getElementById("guestbook-form-fields");
-  var guestbookDetails = document.getElementById("guestbook-details");
-  var guestbookConfirmation = document.getElementById("guestbook-confirmation");
-  if (guestbookForm && guestbookDetails && guestbookConfirmation) {
-    guestbookForm.querySelectorAll('input[name="rsvp"]').forEach(function (choice) {
-      choice.addEventListener("change", function () {
-        var selected = guestbookForm.querySelector('input[name="rsvp"]:checked');
-        var enabled = Boolean(selected);
-        guestbookDetails.hidden = !enabled;
-        guestbookDetails.querySelectorAll("input, textarea").forEach(function (field) {
-          field.disabled = !enabled;
+          var scrollBox = document.getElementById("scroll-komen");
+          if (scrollBox) {
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+          }
+        }
+
+        function tampilkanPesanSukses(status) {
+          var isAttending = status === "hadir" || status === "going";
+          var isNotAttending = status === "tidak_hadir" || status === "not_going";
+          var badgeHtml = "";
+          if (isAttending) {
+            badgeHtml = '<div class="rsvp-message-badge">Will Attend</div>';
+          } else if (isNotAttending) {
+            badgeHtml = '<div class="rsvp-message-badge">Unable to Attend</div>';
+          }
+
+          var captionHtml = isNotAttending
+            ? "Konfirmasi &amp; doa restu Anda telah kami simpan.<br>Terima kasih atas doa tulus yang Anda berikan."
+            : "Konfirmasi kehadiran &amp; ucapan Anda telah kami simpan.<br>Sampai jumpa di hari bahagia kami!";
+
+          showError("");
+          $form.hide();
+          $rsvpBody.removeClass("not_going").addClass("is-submitted");
+          $confirmation
+            .html(
+              '<svg class="rsvp-message-icon" width="104" height="104" viewBox="0 0 124 124" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                '<circle cx="62" cy="62" r="58" fill="rgba(98, 28, 40, 0.08)" stroke="#621c28" stroke-width="4"/>' +
+                '<path d="M34 63L52 81L90 41" stroke="#621c28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+              "</svg>" +
+              badgeHtml +
+              '<h4 class="rsvp-message-title">Terima Kasih!</h4>' +
+              '<p class="rsvp-message-caption">' + captionHtml + "</p>"
+            )
+            .prop("hidden", false)
+            .hide()
+            .fadeIn(250);
+        }
+
+        function toggleGuestbookFields() {
+          var selectedVal = $('input[name="rsvp_status"]:checked').val();
+          var enabled = Boolean(selectedVal);
+          $('input[name="status"]').val(selectedVal === "going" ? "hadir" : (selectedVal === "not_going" ? "tidak_hadir" : ""));
+          $rsvpBody.toggleClass("not_going", selectedVal !== "going");
+          $details.prop("hidden", !enabled);
+          $details.find("input, textarea").prop("disabled", !enabled);
+          if (enabled) showError("");
+        }
+
+        // 1. Buka field nama & ucapan saat tamu memilih YES / NO
+        $(document).on("change", 'input[name="rsvp_status"]', toggleGuestbookFields);
+        toggleGuestbookFields();
+
+        $(document).on("click change", 'input[name="rsvp_amount"]', function () {
+          $('input[name="guest"]').val($(this).val());
+        });
+
+        // 2. Cek localStorage saat halaman dibuka
+        if (storageKey && localStorage.getItem(storageKey)) {
+          tampilkanPesanSukses(localStorage.getItem(storageKey));
+        }
+
+        // 3. Submit gabungan RSVP + Wishes (Ucapan & Doa)
+        $form.off("submit").on("submit", function (e) {
+          e.preventDefault();
+          if (isSubmitting) return;
+
+          var inputNama = $.trim($("#nama").val() || "");
+          var komentar = $.trim($("#komentar").val() || "");
+          var radioStatus = $('input[name="rsvp_status"]:checked').val();
+          var qty = $('input[name="rsvp_amount"]').val() || 1;
+          var listAcara = [];
+          $('input[name="selected_event[]"]:checked').each(function () {
+            listAcara.push($(this).closest("label").text().trim());
+          });
+
+          if (!radioStatus) {
+            showError("Harap pilih status kehadiran Anda.");
+            return;
+          }
+          if (!inputNama) {
+            showError("Harap isi nama Anda.");
+            $("#nama").focus();
+            return;
+          }
+          if (!komentar && !commentSaved) {
+            showError("Harap isi ucapan dan doa Anda.");
+            $("#komentar").focus();
+            return;
+          }
+
+          showError("");
+          isSubmitting = true;
+          $submitBtn.prop("disabled", true).text("Sending...");
+
+          var hadirStatus = radioStatus === "going" ? "hadir" : "tidak_hadir";
+          var ucapanPayload = komentar || savedKomentar;
+
+          function resetButton() {
+            isSubmitting = false;
+            $submitBtn.prop("disabled", false).text(defaultBtnLabel);
+          }
+
+          function sendRsvp() {
+            var rsvpData = $.extend(
+              {
+                tamu_id: idTamu,
+                id_user: 322,
+                nama_pengirim: inputNama,
+                hadir_status: hadirStatus,
+                acara_dipilih: listAcara,
+                qty_tamu: qty,
+                ucapan: ucapanPayload
+              },
+              getCsrfPayload()
+            );
+
+            $.ajax({
+              url: rsvpUrl,
+              type: "POST",
+              dataType: "json",
+              data: rsvpData,
+              success: function (res) {
+                syncCsrf(res);
+                if (res && (res.status === "success" || res.status === "sukses")) {
+                  if (storageKey) {
+                    localStorage.setItem(storageKey, hadirStatus);
+                  }
+                  isSubmitting = false;
+                  tampilkanPesanSukses(hadirStatus);
+                } else {
+                  showError((res && res.message) || "Gagal menyimpan konfirmasi kehadiran.");
+                  resetButton();
+                }
+              },
+              error: function (xhr) {
+                console.log(xhr.responseText);
+                showError("Gagal mengirim konfirmasi kehadiran. Silakan coba lagi.");
+                resetButton();
+              }
+            });
+          }
+
+          // Jika ucapan belum tersimpan, kirim ke /add_komentar terlebih dahulu agar CSRF terbaru tersinkron
+          if (commentSaved) {
+            sendRsvp();
+            return;
+          }
+
+          var komentarData = $.extend(
+            {
+              nama: inputNama,
+              komentar: komentar
+            },
+            getCsrfPayload()
+          );
+
+          $.ajax({
+            url: komentarUrl,
+            type: "POST",
+            dataType: "json",
+            data: komentarData,
+            success: function (res) {
+              syncCsrf(res);
+              if (res && (res.status === "sukses" || res.status === "success")) {
+                commentSaved = true;
+                savedKomentar = komentar;
+                appendWishCard(res.nama || inputNama, res.komentar || komentar);
+                $("#komentar").val("");
+                sendRsvp();
+              } else {
+                showError((res && res.message) || "Gagal mengirim ucapan.");
+                resetButton();
+              }
+            },
+            error: function (xhr) {
+              console.log(xhr.responseText);
+              showError("Gagal mengirim ucapan. Silakan coba lagi.");
+              resetButton();
+            }
+          });
         });
       });
-    });
+    </script>
 
-    guestbookForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!guestbookForm.reportValidity()) return;
-      var formData = new FormData(guestbookForm);
-      var name = String(formData.get("name") || "").trim();
-      var rsvp = String(formData.get("rsvp") || "");
-      var message = String(formData.get("message") || "").trim();
-      guestbookConfirmation.textContent =
-        "Terima kasih, " + name + ". Konfirmasi: " + rsvp + ". Ucapan/doa Anda:\n" + message;
-      guestbookConfirmation.hidden = false;
-      guestbookForm.hidden = true;
-      document.getElementById("guestbook-form").classList.add("is-submitted");
-    });
-  }
+    <script>
+      (function () {
+        var qrFromServer = <?= json_encode($qrcode ?? '') ?>;
+        var idTamuEl = document.getElementById("id_tamu_hidden");
+        var idTamu = idTamuEl ? String(idTamuEl.value || "").trim() : "";
+        var storageKey = idTamu ? "qr_data_" + idTamu : "qr_data";
+        var qrFromLocal = localStorage.getItem(storageKey);
 
-  // Pemutar lagu kustom: iframe YouTube disembunyikan agar tidak menampilkan player bawaan.
-  var musicFrame = document.getElementById("music-youtube");
-  var musicProgress = document.querySelector(".music-progress");
-  var musicPlay = document.querySelector('[data-music-action="play"]');
-  var musicPlaying = false;
-  var musicTime = 24;
-  var musicDuration = 180;
-  var repeatEnabled = false;
+        var finalData = (qrFromServer && qrFromServer !== qrFromLocal)
+          ? qrFromServer
+          : (qrFromLocal || qrFromServer);
 
-  function musicCommand(command, args) {
-    if (!musicFrame || !musicFrame.contentWindow) return;
-    var message = { event: "command", func: command, args: args || [] };
-    musicFrame.contentWindow.postMessage(JSON.stringify(message), "*");
-  }
+        var imgElement = document.getElementById("qrcode");
+        var placeholder = document.getElementById("qr-placeholder");
 
-  function updateMusicIcon() {
-    if (!musicPlay) return;
-    var icon = musicPlay.querySelector("svg");
-    icon.innerHTML = musicPlaying
-      ? '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>'
-      : '<path d="M8 5v14l11-7z"/>';
-  }
+        if (finalData && String(finalData).trim() !== "") {
+          localStorage.setItem(storageKey, finalData);
+          var timestamp = new Date().getTime();
+          var apiUrl =
+            "https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=3b1205&bgcolor=fffdf8&data=" +
+            encodeURIComponent(finalData) +
+            "&t=" +
+            timestamp;
 
-  if (musicFrame) {
-    musicFrame.addEventListener("load", function () {
-      musicCommand("addEventListener", ["onStateChange"]);
-    });
-  }
+          if (imgElement) {
+            imgElement.src = apiUrl;
+            imgElement.style.display = "block";
+          }
+          if (placeholder) placeholder.style.display = "none";
+        } else {
+          if (imgElement) imgElement.style.display = "none";
+          if (placeholder) placeholder.style.display = "flex";
+        }
+      })();
+    </script>
 
-  document.querySelectorAll("[data-music-action]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var action = button.getAttribute("data-music-action");
-      if (action === "play") {
-        musicPlaying = !musicPlaying;
-        musicCommand(musicPlaying ? "playVideo" : "pauseVideo", []);
-        updateMusicIcon();
-      } else if (action === "prev") {
-        musicTime = Math.max(24, musicTime - 10);
-        musicCommand("seekTo", [musicTime, true]);
-      } else if (action === "next") {
-        musicTime = Math.min(musicDuration, musicTime + 10);
-        musicCommand("seekTo", [musicTime, true]);
-      } else if (action === "shuffle") {
-        musicTime = 24 + Math.floor(Math.random() * Math.max(1, musicDuration - 24));
-        musicCommand("seekTo", [musicTime, true]);
-      } else if (action === "repeat") {
-        repeatEnabled = !repeatEnabled;
-        musicCommand("setLoop", [repeatEnabled]);
-        button.style.opacity = repeatEnabled ? "1" : ".58";
+    <!-- SCRIPT HTML -->
+  <script>
+  (function () {
+    "use strict";
+    var BASE = 1366;
+    var cover = document.getElementById("view-cover");
+    var invite = document.getElementById("view-invite");
+    var observers = [];
+    var countdown = document.getElementById("wedding-countdown");
+
+    if (countdown) {
+      var countdownTarget = Date.parse(countdown.getAttribute("data-target"));
+      if (isNaN(countdownTarget)) throw new Error("Tanggal hitung mundur tidak valid.");
+      function updateCountdown() {
+        var totalSeconds = Math.max(0, Math.floor((countdownTarget - Date.now()) / 1000));
+        var values = {
+          days: Math.floor(totalSeconds / 86400),
+          hours: Math.floor((totalSeconds % 86400) / 3600),
+          minutes: Math.floor((totalSeconds % 3600) / 60),
+          seconds: totalSeconds % 60
+        };
+        Object.keys(values).forEach(function (unit) {
+          var element = countdown.querySelector('[data-countdown-unit="' + unit + '"]');
+          element.textContent = unit === "days" ? String(values[unit]) : String(values[unit]).padStart(2, "0");
+        });
       }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+    }
+
+    function fit(view) {
+      if (!view || view.hidden) return;
+      var stage = view.querySelector(".stage");
+      var canvas = view.querySelector(".canvas");
+      var w = document.documentElement.clientWidth || window.innerWidth;
+      var s = w / BASE;
+      var h = 0;
+      Array.prototype.forEach.call(canvas.querySelectorAll(":scope > .sec"), function (sec) {
+        h += parseFloat(sec.style.height) || sec.offsetHeight;
+      });
+      if (view === cover && w <= 900 && h > 0) {
+        var viewportHeight = document.documentElement.clientHeight || window.innerHeight;
+        s = Math.min(s, viewportHeight / h);
+        canvas.style.left = Math.max(0, (w - BASE * s) / 2) + "px";
+      } else {
+        canvas.style.left = "0px";
+      }
+      canvas.style.transform = "scale(" + s + ")";
+      stage.style.height = Math.ceil(h * s) + "px";
+    }
+    function fitAll() { fit(cover); fit(invite); }
+
+    function activate(view) {
+      Array.prototype.forEach.call(view.querySelectorAll(".el:not(.rv)"), function (el) {
+        el.classList.add("fade-in");
+      });
+      var revealElements = view.querySelectorAll(".rv, .fade-in");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        Array.prototype.forEach.call(revealElements, function (el) { el.classList.add("is-active"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("is-active");
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+      Array.prototype.forEach.call(revealElements, function (el) { io.observe(el); });
+      observers.push(io);
+    }
+
+    var opened = false;
+    function openInvite() {
+      if (opened) return;
+      opened = true;
+      startMusic();
+      cover.classList.add("is-leaving");
+      setTimeout(function () {
+        cover.hidden = true;
+        invite.hidden = false;
+        window.scrollTo(0, 0);
+        fit(invite);
+        activate(invite);
+        updateMusicIcon();
+        connectFootageYouTube();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { invite.classList.add("is-ready"); });
+        });
+      }, 850);
+    }
+
+    var btn = document.getElementById("btn-open");
+    if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); openInvite(); });
+
+    // tombol salin rekening
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".copy-btn") : null;
+      if (!b) return;
+      var text = b.getAttribute("data-copy") || "";
+      var done = function () {
+        var label = b.querySelector("span");
+        if (label) label.textContent = b.getAttribute("data-success") || "Tersalin!";
+        setTimeout(function () {
+          if (label) label.textContent = b.getAttribute("data-label") || "Salin";
+        }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
     });
-  });
+    function fallback(text) {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(t);
+    }
 
-  if (musicProgress) {
-    musicProgress.addEventListener("input", function () {
-      musicTime = 24 + Math.round((Number(musicProgress.value) / 100) * (musicDuration - 24));
-      musicProgress.style.setProperty("--progress", musicProgress.value + "%");
-      musicCommand("seekTo", [musicTime, true]);
+    // Pemutar lagu: MP3 lokal diprioritaskan, YouTube dipakai jika MP3 belum tersedia.
+    var musicFrame = document.getElementById("music-youtube");
+    var musicAudio = document.getElementById("music-audio");
+    var musicProgress = document.querySelector(".music-progress");
+    var musicPlay = document.querySelector('[data-music-action="play"]');
+    var musicPlaying = false;
+    var musicPausedByVideo = false;
+    var videoIframeInteracted = false;
+    var musicTime = 24;
+    var musicDuration = 180;
+    var repeatEnabled = false;
+    var useLocalAudio = true;
+    var youtubePlayer = null;
+    var youtubeReady = false;
+    var youtubePlayRequested = false;
+    var footageYoutubePlayer = null;
+    var footageIframe = document.getElementById("js_video_iframe");
+    var isYoutubeFootage = Boolean(
+      footageIframe &&
+      /youtube(?:-nocookie)?\.com\/embed\//i.test(footageIframe.getAttribute("src") || "")
+    );
+
+    function youtubeCommand(method, args) {
+      if (!youtubeReady || !youtubePlayer || typeof youtubePlayer[method] !== "function") return false;
+      youtubePlayer[method].apply(youtubePlayer, args || []);
+      return true;
+    }
+
+    function updateMusicIcon() {
+      if (!musicPlay) return;
+      var icon = musicPlay.querySelector("svg");
+      if (icon) {
+        icon.innerHTML = musicPlaying
+          ? '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+      }
+      musicPlay.setAttribute("aria-label", musicPlaying ? "Jeda lagu" : "Putar lagu");
+      musicPlay.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
+      musicPlay.classList.toggle("is-playing", musicPlaying);
+    }
+
+    function startMusic() {
+      if (musicPlaying) {
+        updateMusicIcon();
+        return;
+      }
+      if (useLocalAudio && musicAudio) {
+        var playPromise = musicAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(function () {
+            musicPlaying = !musicAudio.paused;
+            updateMusicIcon();
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") {
+              musicPlaying = false;
+              updateMusicIcon();
+            } else if (musicFrame) {
+              fallbackToYouTube(true);
+            } else {
+              musicPlaying = false;
+              updateMusicIcon();
+            }
+          });
+        } else {
+          musicPlaying = !musicAudio.paused;
+          updateMusicIcon();
+        }
+      } else if (musicFrame && youtubeReady) {
+        youtubeCommand("seekTo", [musicTime, true]);
+        youtubeCommand("playVideo");
+        musicPlaying = true;
+        updateMusicIcon();
+      } else if (musicFrame) {
+        youtubePlayRequested = true;
+        musicPlaying = true;
+        updateMusicIcon();
+      }
+    }
+
+    function pauseMusic() {
+      if (useLocalAudio && musicAudio) {
+        musicAudio.pause();
+        musicPlaying = false;
+        updateMusicIcon();
+      } else if (musicFrame && youtubeReady) {
+        youtubeCommand("pauseVideo");
+        musicPlaying = false;
+        updateMusicIcon();
+      } else if (musicFrame) {
+        youtubePlayRequested = false;
+        musicPlaying = false;
+        updateMusicIcon();
+      }
+    }
+
+    function toggleMusic() {
+      musicPausedByVideo = false;
+      if (musicPlaying) pauseMusic();
+      else startMusic();
+    }
+
+    function pauseMusicForVideo() {
+      if (!musicPlaying) return;
+      musicPausedByVideo = true;
+      pauseMusic();
+    }
+
+    function resumeMusicAfterVideo() {
+      if (!musicPausedByVideo) return;
+      musicPausedByVideo = false;
+      startMusic();
+    }
+
+    var lastFootageState = -1;
+    function handleYoutubeVideoState(state) {
+      if (state === lastFootageState) return;
+      lastFootageState = state;
+      if (state === 1) {
+        pauseMusicForVideo();
+      } else if (state === 0 || state === 2) {
+        resumeMusicAfterVideo();
+      }
+    }
+
+    function pingFootageYouTube() {
+      if (!isYoutubeFootage || !footageIframe || !footageIframe.contentWindow) return;
+      try {
+        footageIframe.contentWindow.postMessage(
+          JSON.stringify({ event: "listening", id: "js_video_iframe", channel: "widget" }),
+          "*"
+        );
+        footageIframe.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func: "addEventListener", args: ["onStateChange"], id: "js_video_iframe", channel: "widget" }),
+          "*"
+        );
+      } catch (err) {}
+    }
+
+    function initFootageYouTubePlayer() {
+      if (!window.YT || !window.YT.Player || !isYoutubeFootage || !footageIframe || footageYoutubePlayer) return;
+      if (invite && invite.hidden) return;
+      footageYoutubePlayer = new window.YT.Player(footageIframe, {
+        events: {
+          onReady: function () {
+            pingFootageYouTube();
+          },
+          onStateChange: function (event) {
+            handleYoutubeVideoState(event.data);
+          },
+          onError: function (event) {
+            if (window.console && console.warn) {
+              console.warn("[YouTube Footage Error]", event.data);
+            }
+          }
+        }
+      });
+    }
+
+    function connectFootageYouTube() {
+      if (!isYoutubeFootage || !footageIframe) return;
+      initFootageYouTubePlayer();
+      pingFootageYouTube();
+      setTimeout(pingFootageYouTube, 600);
+    }
+
+    function initYouTubePlayer() {
+      if (!window.YT || !window.YT.Player || !musicFrame || youtubePlayer) return;
+      youtubePlayer = new window.YT.Player("music-youtube", {
+        events: {
+          onReady: function () {
+            youtubeReady = true;
+            var duration = youtubePlayer.getDuration();
+            if (duration > 0) musicDuration = duration;
+            if (youtubePlayRequested) {
+              youtubePlayRequested = false;
+              youtubeCommand("playVideo");
+            }
+          },
+          onStateChange: function (event) {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              musicPlaying = true;
+              updateMusicIcon();
+            } else if (event.data === window.YT.PlayerState.PAUSED) {
+              musicPlaying = false;
+              updateMusicIcon();
+            } else if (event.data === window.YT.PlayerState.ENDED) {
+              if (repeatEnabled) youtubeCommand("seekTo", [24, true]);
+              else {
+                musicPlaying = false;
+                updateMusicIcon();
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function fallbackToYouTube(shouldPlay) {
+      useLocalAudio = false;
+      if (musicAudio) musicAudio.pause();
+      if (shouldPlay) {
+        musicPlaying = true;
+        if (youtubeReady) {
+          youtubeCommand("seekTo", [musicTime, true]);
+          youtubeCommand("playVideo");
+        } else {
+          youtubePlayRequested = true;
+        }
+      }
+      updateMusicIcon();
+    }
+
+    if (musicAudio) {
+      musicAudio.addEventListener("error", function () {
+        if (musicFrame) {
+          fallbackToYouTube(musicPlaying);
+        } else {
+          musicPlaying = false;
+          updateMusicIcon();
+        }
+      });
+      musicAudio.addEventListener("loadedmetadata", function () {
+        if (Number.isFinite(musicAudio.duration)) musicDuration = musicAudio.duration;
+      });
+      musicAudio.addEventListener("play", function () {
+        useLocalAudio = true;
+        musicPlaying = true;
+        updateMusicIcon();
+      });
+      musicAudio.addEventListener("playing", function () {
+        useLocalAudio = true;
+        musicPlaying = true;
+        updateMusicIcon();
+      });
+      musicAudio.addEventListener("pause", function () {
+        if (useLocalAudio) {
+          musicPlaying = false;
+          updateMusicIcon();
+        }
+      });
+      musicAudio.addEventListener("ended", function () {
+        musicPlaying = false;
+        updateMusicIcon();
+      });
+    }
+
+    updateMusicIcon();
+
+    if (isYoutubeFootage && footageIframe) {
+      footageIframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      var footageSrc = footageIframe.getAttribute("src") || "";
+      var isHttp = /^https?:$/i.test(window.location.protocol);
+      var updatedSrc = footageSrc;
+      if (!/[?&]enablejsapi=1(?:&|$)/i.test(updatedSrc)) {
+        updatedSrc += (updatedSrc.indexOf("?") === -1 ? "?" : "&") + "enablejsapi=1&playsinline=1";
+      }
+      if (isHttp && !/[?&]origin=/i.test(updatedSrc)) {
+        updatedSrc += (updatedSrc.indexOf("?") === -1 ? "?" : "&") + "origin=" + encodeURIComponent(window.location.origin);
+      }
+      if (updatedSrc !== footageSrc) {
+        footageIframe.setAttribute("src", updatedSrc);
+      }
+      footageIframe.addEventListener("load", connectFootageYouTube);
+      window.addEventListener("message", function (event) {
+        if (!footageIframe || !footageIframe.contentWindow || event.source !== footageIframe.contentWindow) return;
+        if (!/^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com$/i.test(event.origin)) return;
+        var payload = event.data;
+        if (typeof payload === "string") {
+          try { payload = JSON.parse(payload); } catch (err) { return; }
+        }
+        if (!payload || typeof payload !== "object") return;
+        if (payload.event === "onStateChange" && typeof payload.info === "number") {
+          handleYoutubeVideoState(payload.info);
+        } else if (payload.event === "infoDelivery" && payload.info && typeof payload.info.playerState === "number") {
+          handleYoutubeVideoState(payload.info.playerState);
+        }
+      });
+    }
+
+    if (musicFrame || isYoutubeFootage) {
+      var initAllYouTubePlayers = function () {
+        initYouTubePlayer();
+        connectFootageYouTube();
+      };
+      if (window.YT && window.YT.Player) {
+        initAllYouTubePlayers();
+      } else {
+        var youtubeApi = document.createElement("script");
+        youtubeApi.src = "https://www.youtube.com/iframe_api";
+        window.onYouTubeIframeAPIReady = initAllYouTubePlayers;
+        document.head.appendChild(youtubeApi);
+      }
+    }
+
+    // Sinkronisasi musik <-> video:
+    // 1) Tag <video> HTML5: jeda saat play, lanjut otomatis saat pause atau ended.
+    document.querySelectorAll("#view-invite video").forEach(function (videoEl) {
+      var pauseResumeTimer = null;
+      var cancelPauseResume = function () {
+        if (pauseResumeTimer) {
+          clearTimeout(pauseResumeTimer);
+          pauseResumeTimer = null;
+        }
+      };
+      videoEl.addEventListener("play", function () {
+        cancelPauseResume();
+        pauseMusicForVideo();
+      });
+      videoEl.addEventListener("playing", function () {
+        cancelPauseResume();
+        pauseMusicForVideo();
+      });
+      videoEl.addEventListener("pause", function () {
+        if (videoEl.ended) return;
+        cancelPauseResume();
+        pauseResumeTimer = setTimeout(function () {
+          pauseResumeTimer = null;
+          if (videoEl.paused && !videoEl.seeking) {
+            resumeMusicAfterVideo();
+          }
+        }, 150);
+      });
+      videoEl.addEventListener("ended", function () {
+        cancelPauseResume();
+        resumeMusicAfterVideo();
+      });
     });
-  }
 
-  window.setInterval(function () {
-    if (!musicPlaying || !musicProgress) return;
-    musicTime = Math.min(musicDuration, musicTime + 1);
-    var progress = Math.max(0, Math.round(((musicTime - 24) / (musicDuration - 24)) * 100));
-    musicProgress.value = String(progress);
-    musicProgress.style.setProperty("--progress", progress + "%");
-  }, 1000);
+    // 2) Iframe video non-YouTube (mis. Jumpshare): jeda saat iframe diklik, lanjut saat keluar dari area video.
+    if (footageIframe && !isYoutubeFootage) {
+      var checkIframeInteraction = function () {
+        if (document.activeElement === footageIframe) {
+          videoIframeInteracted = true;
+          pauseMusicForVideo();
+        }
+      };
+      window.addEventListener("blur", function () {
+        checkIframeInteraction();
+        setTimeout(checkIframeInteraction, 0);
+      });
+      if ("IntersectionObserver" in window) {
+        var footageObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (document.fullscreenElement || document.webkitFullscreenElement) return;
+            if (!entry.isIntersecting && musicPausedByVideo && videoIframeInteracted) {
+              videoIframeInteracted = false;
+              if (document.activeElement === footageIframe) {
+                if (typeof footageIframe.blur === "function") footageIframe.blur();
+                if (typeof window.focus === "function") window.focus();
+              }
+              resumeMusicAfterVideo();
+            }
+          });
+        }, { threshold: 0.05 });
+        footageObserver.observe(footageIframe);
+      }
+    }
 
-  window.addEventListener("resize", fitAll);
-  window.addEventListener("orientationchange", function () { setTimeout(fitAll, 250); });
-  window.addEventListener("load", fitAll);
+    document.querySelectorAll("[data-music-action]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var action = button.getAttribute("data-music-action");
+        if (action === "play") {
+          toggleMusic();
+        } else if (action === "prev") {
+          musicTime = Math.max(0, musicTime - 10);
+          if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+          else youtubeCommand("seekTo", [musicTime, true]);
+        } else if (action === "next") {
+          musicTime = Math.min(musicDuration, musicTime + 10);
+          if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+          else youtubeCommand("seekTo", [musicTime, true]);
+        } else if (action === "shuffle") {
+          musicTime = Math.floor(Math.random() * Math.max(1, musicDuration));
+          if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+          else youtubeCommand("seekTo", [musicTime, true]);
+        } else if (action === "repeat") {
+          repeatEnabled = !repeatEnabled;
+          if (useLocalAudio && musicAudio) musicAudio.loop = repeatEnabled;
+          else youtubeCommand("setLoop", [repeatEnabled]);
+          button.style.opacity = repeatEnabled ? "1" : ".58";
+        }
+      });
+    });
 
-  fitAll();
-  activate(cover);
-})();
-</script>
+    if (musicProgress) {
+      musicProgress.addEventListener("input", function () {
+        musicTime = Math.round((Number(musicProgress.value) / 100) * musicDuration);
+        musicProgress.style.setProperty("--progress", musicProgress.value + "%");
+        if (useLocalAudio && musicAudio) musicAudio.currentTime = musicTime;
+        else youtubeCommand("seekTo", [musicTime, true]);
+      });
+    }
+
+    window.setInterval(function () {
+      if (!musicPlaying || !musicProgress) return;
+      if (useLocalAudio && musicAudio) musicTime = musicAudio.currentTime;
+      else if (youtubeReady && typeof youtubePlayer.getCurrentTime === "function") musicTime = youtubePlayer.getCurrentTime();
+      var progress = musicDuration > 0 ? Math.round((musicTime / musicDuration) * 100) : 0;
+      musicProgress.value = String(Math.min(100, progress));
+      musicProgress.style.setProperty("--progress", progress + "%");
+    }, 500);
+
+    window.addEventListener("resize", fitAll);
+    window.addEventListener("orientationchange", function () { setTimeout(fitAll, 250); });
+    window.addEventListener("load", fitAll);
+
+    var galleryMain = document.getElementById("gallery-main-img");
+    var galleryThumbsWrap = document.getElementById("gallery-thumbs");
+    var galleryPrev = document.getElementById("gallery-prev");
+    var galleryNext = document.getElementById("gallery-next");
+    if (galleryMain && galleryThumbsWrap) {
+      var origThumbs = Array.prototype.slice.call(galleryThumbsWrap.querySelectorAll(".gallery-thumb"));
+      var count = origThumbs.length;
+      if (count > 0) {
+        var beforeFrag = document.createDocumentFragment();
+        var afterFrag = document.createDocumentFragment();
+        origThumbs.forEach(function (t) {
+          var c1 = t.cloneNode(true);
+          c1.classList.remove("is-active");
+          c1.style.borderColor = "#ffffff";
+          beforeFrag.appendChild(c1);
+          var c2 = t.cloneNode(true);
+          c2.classList.remove("is-active");
+          c2.style.borderColor = "#ffffff";
+          afterFrag.appendChild(c2);
+        });
+        galleryThumbsWrap.insertBefore(beforeFrag, galleryThumbsWrap.firstChild);
+        galleryThumbsWrap.appendChild(afterFrag);
+
+        var allThumbs = Array.prototype.slice.call(galleryThumbsWrap.querySelectorAll(".gallery-thumb"));
+        var activeIdx = count;
+        var isJumping = false;
+        var suppressClick = false;
+        var scrollRaf = 0;
+
+        function getSetWidth() {
+          return allThumbs[count].offsetLeft - allThumbs[0].offsetLeft;
+        }
+
+        function setActiveByIndex(idx) {
+          activeIdx = idx;
+          var activeEl = allThumbs[idx];
+          if (!activeEl) return;
+          var src = activeEl.getAttribute("data-src");
+          if (src && galleryMain.src !== src) galleryMain.src = src;
+          allThumbs.forEach(function (t, i) {
+            if (i === idx) {
+              t.style.borderColor = "#621c28";
+              t.classList.add("is-active");
+            } else {
+              t.style.borderColor = "#ffffff";
+              t.classList.remove("is-active");
+            }
+          });
+        }
+
+        function centerIndex(idx, smooth) {
+          var el = allThumbs[idx];
+          if (!el || !galleryThumbsWrap.clientWidth) return;
+          var target = el.offsetLeft + el.offsetWidth / 2 - galleryThumbsWrap.clientWidth / 2;
+          if (!smooth) {
+            var prevBehavior = galleryThumbsWrap.style.scrollBehavior;
+            galleryThumbsWrap.style.scrollBehavior = "auto";
+            galleryThumbsWrap.scrollLeft = target;
+            galleryThumbsWrap.style.scrollBehavior = prevBehavior || "smooth";
+          } else {
+            galleryThumbsWrap.scrollTo({ left: target, behavior: "smooth" });
+          }
+        }
+
+        function findClosestIndex() {
+          var center = galleryThumbsWrap.scrollLeft + galleryThumbsWrap.clientWidth / 2;
+          var bestIdx = activeIdx;
+          var bestDist = Infinity;
+          for (var i = 0; i < allThumbs.length; i++) {
+            var el = allThumbs[i];
+            var elCenter = el.offsetLeft + el.offsetWidth / 2;
+            var dist = Math.abs(elCenter - center);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          }
+          return bestIdx;
+        }
+
+        function normalizeLoop() {
+          var setW = getSetWidth();
+          if (setW <= 0) return;
+          if (galleryThumbsWrap.scrollLeft < setW * 0.45) {
+            isJumping = true;
+            var prevBehavior = galleryThumbsWrap.style.scrollBehavior;
+            galleryThumbsWrap.style.scrollBehavior = "auto";
+            galleryThumbsWrap.scrollLeft += setW;
+            galleryThumbsWrap.style.scrollBehavior = prevBehavior || "smooth";
+            activeIdx += count;
+            isJumping = false;
+          } else if (galleryThumbsWrap.scrollLeft > setW * 1.55) {
+            isJumping = true;
+            var prevBehavior2 = galleryThumbsWrap.style.scrollBehavior;
+            galleryThumbsWrap.style.scrollBehavior = "auto";
+            galleryThumbsWrap.scrollLeft -= setW;
+            galleryThumbsWrap.style.scrollBehavior = prevBehavior2 || "smooth";
+            activeIdx -= count;
+            isJumping = false;
+          }
+        }
+
+        galleryThumbsWrap.addEventListener("scroll", function () {
+          if (isJumping) return;
+          if (scrollRaf) cancelAnimationFrame(scrollRaf);
+          scrollRaf = requestAnimationFrame(function () {
+            normalizeLoop();
+            var closest = findClosestIndex();
+            if (closest !== activeIdx) setActiveByIndex(closest);
+          });
+        });
+
+        allThumbs.forEach(function (thumb, idx) {
+          thumb.addEventListener("click", function () {
+            if (suppressClick) return;
+            setActiveByIndex(idx);
+            centerIndex(idx, true);
+          });
+        });
+
+        if (galleryPrev) {
+          galleryPrev.addEventListener("click", function () {
+            normalizeLoop();
+            var targetIdx = Math.max(0, activeIdx - 1);
+            setActiveByIndex(targetIdx);
+            centerIndex(targetIdx, true);
+          });
+        }
+        if (galleryNext) {
+          galleryNext.addEventListener("click", function () {
+            normalizeLoop();
+            var targetIdx = Math.min(allThumbs.length - 1, activeIdx + 1);
+            setActiveByIndex(targetIdx);
+            centerIndex(targetIdx, true);
+          });
+        }
+
+        // Drag dengan mouse pada desktop (memperhitungkan skala kanvas)
+        var isDown = false;
+        var startX = 0;
+        var startScrollLeft = 0;
+        var moved = 0;
+        galleryThumbsWrap.addEventListener("mousedown", function (e) {
+          if (e.button !== 0) return;
+          isDown = true;
+          moved = 0;
+          startX = e.clientX;
+          startScrollLeft = galleryThumbsWrap.scrollLeft;
+          galleryThumbsWrap.classList.add("is-dragging");
+        });
+        window.addEventListener("mousemove", function (e) {
+          if (!isDown) return;
+          var rectW = galleryThumbsWrap.getBoundingClientRect().width;
+          var scale = rectW > 0 ? rectW / galleryThumbsWrap.clientWidth : 1;
+          var dx = (e.clientX - startX) / scale;
+          moved = Math.max(moved, Math.abs(e.clientX - startX));
+          galleryThumbsWrap.scrollLeft = startScrollLeft - dx;
+        });
+        window.addEventListener("mouseup", function () {
+          if (!isDown) return;
+          isDown = false;
+          galleryThumbsWrap.classList.remove("is-dragging");
+          if (moved > 6) {
+            suppressClick = true;
+            setTimeout(function () { suppressClick = false; }, 60);
+            var closest = findClosestIndex();
+            setActiveByIndex(closest);
+            centerIndex(closest, true);
+          }
+        });
+
+        function initGalleryCenter() {
+          setActiveByIndex(count);
+          centerIndex(count, false);
+        }
+
+        if (btn) btn.addEventListener("click", function () { setTimeout(initGalleryCenter, 900); });
+        window.addEventListener("load", function () { setTimeout(initGalleryCenter, 100); });
+        allThumbs.forEach(function (t) {
+          var im = t.querySelector("img");
+          if (im) im.addEventListener("load", function () {
+            if (!invite.hidden && activeIdx === count) centerIndex(count, false);
+          });
+        });
+      }
+    }
+
+    fitAll();
+    activate(cover);
+  })();
+  </script>
   </body>
 </html>

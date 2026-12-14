@@ -175,7 +175,8 @@
 
 /* ---------- 2. VARIABEL ---------- */
 :root {
-  color-scheme: only light;
+  color-scheme: light dark;
+  forced-color-adjust: none;
   --bg: #3b1205;                       /* warna latar dasar halaman */
   --ease: cubic-bezier(.22, .61, .36, 1);
   --font-arimo: "rs-Arimo", "Arimo", Arial, sans-serif;
@@ -192,6 +193,15 @@
 html, body { background: var(--bg); margin: 0; padding: 0; }
 body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 *, *::before, *::after { box-sizing: border-box; }
+input, textarea, select, button { color-scheme: light; }
+img, svg { forced-color-adjust: none; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light dark;
+    --bg: #3b1205;
+  }
+  html, body { background: var(--bg); }
+}
 
 /* Desain dibuat pada lebar 1366px lalu otomatis diskalakan sesuai lebar layar (lihat assets/js/main.js). */
 .stage { margin: 0 auto; overflow: hidden; }

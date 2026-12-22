@@ -13,7 +13,7 @@
     <!-- Font cadangan: dipakai kalau file font di folder /fonts gagal dimuat. Boleh dihapus kalau tidak perlu. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=Caveat&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Petrona:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=Caveat&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Petrona:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&display=swap" />
 
     <style>
       /* =====================================================================
@@ -205,7 +205,7 @@
         --ease: cubic-bezier(.22, .61, .36, 1);
         --font-arimo: "rs-Arimo", "Arimo", Arial, sans-serif;
         --font-petrona: "rs-Petrona", "Petrona", Georgia, serif;
-        --font-edwardian: "rs-ITC Edwardian Script", "Pinyon Script", "Edwardian Script ITC", cursive;
+        --font-edwardian: "Great Vibes", "Pinyon Script", cursive;
         --font-coalhand: "rs-CoalhandLuke", "Caveat", cursive;
         --font-seasons: "rs-The Seasons", "Cormorant Garamond", Georgia, serif;
         --font-singel: "rs-Singel", "Cormorant Garamond", Georgia, serif;
@@ -672,7 +672,7 @@
       .page-cover { min-height: 100vh; min-height: 100dvh; }
       @media (max-width: 900px) {
         .page-cover {
-          background: var(--bg) url("assets/images/1411fe1067839e18f8e41a4149009c9b.jpg") center / cover no-repeat;
+          background: var(--bg) url("https://app.digiwed-invitation.com/storage-file/templates/syiva-rio-template/assets/images/1411fe1067839e18f8e41a4149009c9b.jpg") center / cover no-repeat;
         }
         .page-cover .sec { background: transparent !important; }
         .page-cover .layer { display: none; }
@@ -779,6 +779,9 @@
         line-height: 0.73em;
         text-align: center;
       }
+      .t-edwardian-184-1:not(:last-child) {
+        margin-bottom: 0.35em;
+      }
       /* contoh teks: "“Dan di antara tanda-tanda (kebesaran)-N" */
       .t-petrona-36-1 {
         font-family: var(--font-petrona);
@@ -859,6 +862,9 @@
         letter-spacing: -0.009em;
         line-height: 0.73em;
         text-align: center;
+      }
+      .t-edwardian-117-1:not(:last-child) {
+        margin-bottom: 0.35em;
       }
       /* contoh teks: "#RioSyiva" */
       .t-coalhand-19-1 {
@@ -1314,9 +1320,10 @@
             <p class="t-edwardian-176-1">Syiva &amp; Rio</p>
           </div>
         </div>
-        <div class="el tx rv" style="left:413px;top:1641.49px;width:540px;height:51.78px;--d:220ms">
+        <div class="el tx rv" style="left:363px;top:1635px;width:640px;height:130px;--d:220ms;z-index:20">
           <div class="tx-in">
-              <p class="t-petrona-38-1"><?= !empty($invite) ? ucwords(esc($invite)) : 'Bapak/Ibu/Saudara/i'; ?></p>
+            <p class="t-petrona-38-1" style="font-size:26px;opacity:0.85;margin-bottom:8px;letter-spacing:0.06em">Kepada Yth.</p>
+            <p class="t-petrona-38-1" style="font-size:40px;font-weight:700;margin-bottom:18px">{GUEST_NAME}</p>
             <p class="t-petrona-38-1"><button type="button" class="open-btn" id="btn-open" data-goto>( open the invitation )</button></p>
           </div>
         </div>
@@ -2173,7 +2180,7 @@
             <div class="guestbook-fields" id="guestbook-details" hidden>
               <label>
                 Name
-                <input type="text" name="name" id="nama" class="guest-name" autocomplete="name" maxlength="80" placeholder="Name" value="Name" required disabled>
+                <input type="text" name="name" id="nama" class="guest-name" autocomplete="name" maxlength="80" placeholder="Name" value="{GUEST_NAME}" required disabled>
               </label>
               <label>
                 Wishes &amp; Prayers
@@ -2182,6 +2189,7 @@
               <button class="guestbook-submit rsvp-confirm-btn confirm submit" id="tombolsimpan" type="submit">Send Wishes</button>
             </div>
           </form>
+          {RSVP_FORM}
           <p id="guestbook-error" class="guestbook-error" role="alert" hidden></p>
           <div id="guestbook-confirmation" class="guestbook-confirmation rsvp-message-wrap" role="status" aria-live="polite" hidden></div>
         </div>
@@ -2364,8 +2372,33 @@
         </div>
       </section>
 
+      <!-- ================= BAGIAN QR CODE CHECK-IN ================= -->
+      <section class="sec" data-index="11" style="height:1200px;background:#3b1205">
+        <div class="layer">
+          <img src="assets/images/8dd898c59af80bcf51986ff5deffad81.png" alt="" draggable="false" style="top:0px;left:0px;width:1366px;height:1200px;object-fit:cover;opacity:0.35">
+        </div>
+        <div class="el tx rv" style="left:183px;top:160px;width:1000px;height:150px;--d:80ms">
+          <div class="tx-in">
+            <p class="t-edwardian-160-2" style="color:#ffffff">QR Code</p>
+          </div>
+        </div>
+        <div class="el tx rv" style="left:183px;top:310px;width:1000px;height:80px;--d:160ms">
+          <div class="tx-in">
+            <p class="t-petrona-38-1" style="color:#f8f0e2;font-size:32px;line-height:1.4">Tunjukkan QR Code ini saat registrasi di lokasi acara</p>
+          </div>
+        </div>
+        <div class="el rv" style="left:383px;top:430px;width:600px;height:560px;--d:240ms">
+          <div style="width:100%;height:100%;background:var(--surface,#f8f0e2);border-radius:28px;border:4px solid rgba(255,255,255,0.85);box-shadow:0 20px 50px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;color:#38120d;font-family:var(--font-petrona)">
+            <div style="width:360px;height:360px;background:#fffdf8;border:2px dashed rgba(98,28,40,0.35);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;overflow:hidden">
+              {QR_CODE}
+            </div>
+            <p style="margin:24px 0 0;font-size:26px;font-weight:700;color:#621c28">{GUEST_NAME}</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= BAGIAN 12: PENUTUP: "Kami yang berbahagia" ================= -->
-      <section class="sec" data-index="11" style="height:2517px;background:#f6efe6">
+      <section class="sec" data-index="12" style="height:2517px;background:#f6efe6">
         <!-- LATAR BAGIAN INI: ganti nama file di src; atur opacity di style -->
         <div class="layer">
           <img src="assets/images/db941dc5689df26c987a629dd9346820.jpg" alt="" draggable="false" style="top:0px;left:-24.91px;width:1415.81px;height:2517px">
